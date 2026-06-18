@@ -1,0 +1,546 @@
+@import url('https://fonts.googleapis.com/css?family=Raleway:300,400');
+@import url("https://fonts.googleapis.com/css?family=Metal+Mania");
+
+
+*{
+  box-sizing:border-box;
+  font-family: Raleway;
+  /*color:#777;*/
+}
+
+html,body
+{
+  margin:0;
+}
+
+/* =====================
+   HAMBURGER BUTTON
+   ===================== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 14px 16px;
+  float: right;
+}
+
+.hamburger span {
+  display: block;
+  width: 30px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Navbar container */
+.navbar {
+    overflow: hidden;
+    /*background-color: #333;*/
+    background-color:rgb(21, 21, 63);
+    font-family: Arial;
+  }
+
+  /* Links inside the navbar */
+  .navbar a {
+    float: left;
+    font-size: 20px;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+  }
+
+  /* The dropdown container */
+  .dropdown {
+    float: left;
+    overflow: hidden;
+  }
+
+  /* Dropdown button */
+  .dropdown .dropbtn {
+    font-size: 20px;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 14px 16px;
+    background-color: inherit;
+    font-family: inherit; /* Important for vertical align on mobile phones */
+    margin: 0; /* Important for vertical align on mobile phones */
+  }
+
+  /* Add a red background color to navbar links on hover */
+  .navbar a:hover, .dropdown:hover .dropbtn {
+    /*background-color: rgb(85, 85, 85);*/
+    background-color:#4f4b75;
+  }
+
+  /* Dropdown content (hidden by default) */
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+
+  /* Links inside the dropdown */
+  .dropdown-content a {
+    float: none;
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+  }
+
+  /* Add a grey background color to dropdown links on hover */
+  .dropdown-content a:hover {
+    background-color: #ddd;
+    background-color:#a39bee7e;
+  }
+
+  /* Show the dropdown menu on hover */
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+ .main-header
+ {
+   /*background-color: #333;*/
+   background-color:rgb(21, 21, 63);
+   background-image: url(img/espaco.jpg);
+   background-blend-mode: multiply;
+   background-size: cover;
+   padding-bottom: 5px;
+   font-size: 18px;
+   text-align: left;
+   margin: 0;
+ }
+ .main-header h1{
+   color: rgb(243, 243, 243);
+ }
+
+ .content-section
+ {
+   margin: 1em;
+   font-size: 20px;
+ }
+
+ .content-section p
+ {
+   line-height: 160%;
+ }
+
+ .content-section p::first-letter
+ {
+    font-size: 150%;
+    color: #0e008d;
+ }
+
+ .container
+ {
+   max-width: 900px;
+   margin:0 auto;
+   padding: 0 1.5em;
+   text-align: justify;
+   color:rgb(10, 10, 10) /*COR DO TEXTO DE CONTEÚDO*/
+ }
+
+ .section-header
+ {
+   color: #333;
+   text-align: center;
+ }
+
+ .subsection-header
+ {
+   color: #333;
+   text-align: left;
+ }
+
+ .main-image
+ {
+   float:left;
+   height: 200px;
+   width: 200px;
+   border-radius: 50%;
+   border: 1px solid rgb(7, 7, 7);
+   margin:15px;
+ }
+
+ .main-footer
+ {
+   /*background-color: rgb(97, 97, 97);*/
+   background-color: rgb(15, 0, 56);
+   color:white;
+ }
+
+ .main-footer-container
+ {
+   display: flex;
+   align-items: center;
+ }
+
+ .main-footer-container ul
+ {
+   flex-grow: 1;
+   text-align: end;
+   color: white;
+ }
+
+ .main-footer-container h3
+ {
+   color: white;
+ }
+ .nome-footer
+ {
+
+    float: left;
+    text-align: left;
+    font-weight:lighter;
+ }
+
+ .titulo
+ {
+   padding-left: 30px;
+ }
+
+
+ .tour-row {
+  border-bottom: 1px solid black;
+  padding-bottom: 0.2em;
+  margin-bottom: 0.2em;
+}
+
+.tour-row:last-child {
+  border: none;
+}
+
+.tour-item {
+  display: inline-block;
+  padding-right: .5em;
+}
+
+.tour-date {
+  color: #555;
+  width: 11%;
+  /*font-weight: bold;*/
+}
+
+.tour-city {
+  width: 24%;
+}
+
+.tour-arena {
+  width: 42%;
+}
+
+.tour-btn {
+  max-width: 19%;
+}
+
+.center-img
+{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+ margin-bottom: 50px;
+}
+
+.virus-popup{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:black;
+    animation:piscando 0.2s infinite;
+}
+
+@keyframes piscando{
+    0%{background:#200;}
+    50%{background:#500;}
+    100%{background:#200;}
+}
+
+.virus-box{
+    width:60%;
+    margin:10% auto;
+    background:#111;
+    border:5px solid red;
+    color:white;
+    text-align:center;
+    padding:40px;
+    font-family:Arial;
+    box-shadow:0 0 30px red;
+}
+
+.virus-box h1{
+    color:red;
+    font-size:50px;
+}
+
+.virus-box button{
+    margin-top:20px;
+    padding:15px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+/* =====================
+   RESPONSIVE — MOBILE
+   ===================== */
+@media screen and (max-width: 768px) {
+
+  /* --- Navbar --- */
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar {
+    overflow: visible;
+    position: relative;
+  }
+
+  /* Hide all nav items by default on mobile */
+  .navbar > a,
+  .navbar > .dropdown {
+    display: none;
+    float: none;
+    width: 100%;
+  }
+
+  /* When menu is open, show them */
+  .navbar.open > a,
+  .navbar.open > .dropdown {
+    display: block;
+  }
+
+  .navbar a {
+    float: none;
+    display: block;
+    width: 100%;
+    font-size: 17px;
+    padding: 12px 20px;
+    text-align: left;
+  }
+
+  .dropdown {
+    float: none;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .dropdown .dropbtn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 20px;
+    font-size: 17px;
+  }
+
+  /* Dropdown on mobile: show inline instead of absolute */
+  .dropdown-content {
+    position: static;
+    box-shadow: none;
+    background-color: rgba(255,255,255,0.08);
+    min-width: 100%;
+    display: none;
+  }
+
+  .dropdown.open .dropdown-content {
+    display: block;
+  }
+
+  .dropdown-content a {
+    color: #ddd;
+    padding: 10px 36px;
+    font-size: 15px;
+  }
+
+  .dropdown-content a:hover {
+    background-color: rgba(163,155,238,0.3);
+    color: white;
+  }
+
+  /* Remove hover-based dropdown on mobile */
+  .dropdown:hover .dropdown-content {
+    display: none;
+  }
+
+  .dropdown.open:hover .dropdown-content {
+    display: block;
+  }
+
+  /* --- Header title --- */
+  .titulo {
+    font-size: 1.4em;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 10px;
+  }
+
+  /* --- Content --- */
+  .content-section {
+    font-size: 16px;
+    margin: 0.5em;
+  }
+
+  .container {
+    padding: 0 1em;
+  }
+
+  /* --- Profile image --- */
+  .main-image {
+    float: none;
+    display: block;
+    margin: 10px auto;
+    height: 160px;
+    width: 160px;
+  }
+
+  /* --- Tour rows — card style on mobile --- */
+  .tour-row {
+    display: block !important;
+    background: #f7f7fc;
+    border-radius: 12px;
+    padding: 14px 16px !important;
+    margin-bottom: 10px;
+    border: 1px solid #dddcee !important;
+    border-bottom: 1px solid #dddcee !important;
+    overflow: hidden;
+  }
+
+  /* Date: top-right, small grey */
+  .tour-item.tour-date {
+    display: block !important;
+    float: right !important;
+    width: auto !important;
+    max-width: 50% !important;
+    font-size: 11px !important;
+    color: #999;
+    padding: 3px 0 0 0;
+    line-height: 1.4;
+  }
+
+  /* Type: pill badge */
+  .tour-item.tour-city {
+    display: inline-block !important;
+    width: auto !important;
+    max-width: 60% !important;
+    background: rgb(21, 21, 63);
+    color: #fff !important;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 9px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    vertical-align: middle;
+    float: none !important;
+  }
+
+  /* Title: main text */
+  .tour-item.tour-arena {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    clear: both;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a3e;
+    padding: 6px 0 0 0;
+    line-height: 1.4;
+    float: none !important;
+  }
+
+  /* Button wrapper: strip browser button styles */
+  .tour-item.tour-btn {
+    display: inline-block !important;
+    width: auto !important;
+    max-width: none !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-right: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    float: none !important;
+    vertical-align: middle;
+  }
+
+  /* BAIXAR (download link) — filled */
+  .tour-btn a[download] {
+    display: inline-block;
+    background: rgb(21, 21, 63);
+    color: #fff !important;
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none !important;
+    letter-spacing: 0.3px;
+  }
+
+  /* ABRIR (open link) — outlined */
+  .tour-btn a:not([download]) {
+    display: inline-block;
+    background: transparent;
+    color: rgb(21, 21, 63) !important;
+    border: 1.5px solid rgb(21, 21, 63);
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none !important;
+    letter-spacing: 0.3px;
+  }
+
+  /* Icons via Font Awesome (already loaded in pages) */
+  .tour-btn a[download]::before {
+    content: "\f019";
+    font-family: "FontAwesome";
+    margin-right: 5px;
+    font-size: 11px;
+  }
+
+  .tour-btn a:not([download])::before {
+    content: "\f08e";
+    font-family: "FontAwesome";
+    margin-right: 5px;
+    font-size: 11px;
+  }
+
+  /* --- Tables: make scrollable --- */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* --- Footer --- */
+  .main-footer-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 1em;
+  }
+
+  .main-footer-container ul {
+    text-align: center;
+    padding: 0;
+  }
+
+  .nome-footer {
+    float: none;
+    text-align: center;
+  }
+}

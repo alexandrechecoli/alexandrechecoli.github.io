@@ -46,7 +46,7 @@ html,body
     background-color:rgb(21, 21, 63);
     font-family: Arial;
   }
-  
+
   /* Links inside the navbar */
   .navbar a {
     float: left;
@@ -56,13 +56,13 @@ html,body
     padding: 14px 16px;
     text-decoration: none;
   }
-  
+
   /* The dropdown container */
   .dropdown {
     float: left;
     overflow: hidden;
   }
-  
+
   /* Dropdown button */
   .dropdown .dropbtn {
     font-size: 20px;
@@ -74,13 +74,13 @@ html,body
     font-family: inherit; /* Important for vertical align on mobile phones */
     margin: 0; /* Important for vertical align on mobile phones */
   }
-  
+
   /* Add a red background color to navbar links on hover */
   .navbar a:hover, .dropdown:hover .dropbtn {
     /*background-color: rgb(85, 85, 85);*/
     background-color:#4f4b75;
   }
-  
+
   /* Dropdown content (hidden by default) */
   .dropdown-content {
     display: none;
@@ -90,7 +90,7 @@ html,body
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
   }
-  
+
   /* Links inside the dropdown */
   .dropdown-content a {
     float: none;
@@ -100,13 +100,13 @@ html,body
     display: block;
     text-align: left;
   }
-  
+
   /* Add a grey background color to dropdown links on hover */
   .dropdown-content a:hover {
     background-color: #ddd;
     background-color:#a39bee7e;
   }
-  
+
   /* Show the dropdown menu on hover */
   .dropdown:hover .dropdown-content {
     display: block;
@@ -138,7 +138,7 @@ html,body
  {
    line-height: 160%;
  }
- 
+
  .content-section p::first-letter
  {
     font-size: 150%;
@@ -202,7 +202,7 @@ html,body
  }
  .nome-footer
  {
-    
+
     float: left;
     text-align: left;
     font-weight:lighter;
@@ -408,49 +408,116 @@ html,body
     width: 160px;
   }
 
-  /* --- Tour rows (material lists) --- */
+  /* --- Tour rows — card style on mobile --- */
   .tour-row {
-    display: block;
-    padding: 0.6em 0;
-    margin-bottom: 0.4em;
+    display: block !important;
+    background: #f7f7fc;
+    border-radius: 12px;
+    padding: 14px 16px !important;
+    margin-bottom: 10px;
+    border: 1px solid #dddcee !important;
+    border-bottom: 1px solid #dddcee !important;
+    overflow: hidden;
   }
 
-  /* Stack date, type, title as full-width blocks */
-  .tour-item.tour-date,
-  .tour-item.tour-city,
+  /* Date: top-right, small grey */
+  .tour-item.tour-date {
+    display: block !important;
+    float: right !important;
+    width: auto !important;
+    max-width: 50% !important;
+    font-size: 11px !important;
+    color: #999;
+    padding: 3px 0 0 0;
+    line-height: 1.4;
+  }
+
+  /* Type: pill badge */
+  .tour-item.tour-city {
+    display: inline-block !important;
+    width: auto !important;
+    max-width: 60% !important;
+    background: rgb(21, 21, 63);
+    color: #fff !important;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 9px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    vertical-align: middle;
+    float: none !important;
+  }
+
+  /* Title: main text */
   .tour-item.tour-arena {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
-    padding-right: 0;
-    padding-bottom: 1px;
+    clear: both;
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a3e;
+    padding: 6px 0 0 0;
+    line-height: 1.4;
     float: none !important;
   }
 
-  .tour-date {
-    font-size: 13px;
-    color: #777;
-    width: auto !important;
-  }
-
-  .tour-city {
-    font-weight: bold;
-    width: auto !important;
-  }
-
-  .tour-arena {
-    font-size: 15px;
-    width: auto !important;
-  }
-
-  /* Buttons: inline side by side */
+  /* Button wrapper: strip browser button styles */
   .tour-item.tour-btn {
     display: inline-block !important;
     width: auto !important;
     max-width: none !important;
-    margin-right: 6px;
-    margin-top: 6px;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin-right: 8px;
+    margin-top: 10px;
+    cursor: pointer;
     float: none !important;
+    vertical-align: middle;
+  }
+
+  /* BAIXAR (download link) — filled */
+  .tour-btn a[download] {
+    display: inline-block;
+    background: rgb(21, 21, 63);
+    color: #fff !important;
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none !important;
+    letter-spacing: 0.3px;
+  }
+
+  /* ABRIR (open link) — outlined */
+  .tour-btn a:not([download]) {
+    display: inline-block;
+    background: transparent;
+    color: rgb(21, 21, 63) !important;
+    border: 1.5px solid rgb(21, 21, 63);
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none !important;
+    letter-spacing: 0.3px;
+  }
+
+  /* Icons via Font Awesome (already loaded in pages) */
+  .tour-btn a[download]::before {
+    content: "\f019";
+    font-family: "FontAwesome";
+    margin-right: 5px;
+    font-size: 11px;
+  }
+
+  .tour-btn a:not([download])::before {
+    content: "\f08e";
+    font-family: "FontAwesome";
+    margin-right: 5px;
+    font-size: 11px;
   }
 
   /* --- Tables: make scrollable --- */
