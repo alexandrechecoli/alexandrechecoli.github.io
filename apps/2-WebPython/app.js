@@ -1,6 +1,6 @@
 /* global CodeMirror */
-import { EXAMPLES } from "./examples.js?v=16";
-import { DOC_PAGES, HIGHSPY_WORDS, initHelp, openHelp, openHelpPage } from "./help.js?v=16";
+import { EXAMPLES } from "./examples.js?v=17";
+import { DOC_PAGES, HIGHSPY_WORDS, initHelp, openHelp, openHelpPage } from "./help.js?v=17";
 
 // Chaves do localStorage (sempre em try/catch: pode estar bloqueado).
 const KEY_CODE = "webpython.code"; // versão antiga, de antes das abas: só é lida na migração
@@ -736,32 +736,42 @@ renderTabBar();
 /* ════════════════════════════════════════════════════════════════════
    Font size controls
 ════════════════════════════════════════════════════════════════════ */
-(function () {
-  const MIN = 9, MAX = 28, STEP = 1;
-  let size = parseInt(loadSetting(KEY_FONT_SIZE), 10) || 14;
+// Índice do nível mais próximo de um valor salvo (que pode ser de uma versão antiga com outra escala).
+function nearestLevelIndex(levels, value) {
+  let best = 0;
+  levels.forEach((v, i) => { if (Math.abs(v - value) < Math.abs(levels[best] - value)) best = i; });
+  return best;
+}
 
-  function applySize(s) {
-    size = Math.min(MAX, Math.max(MIN, s));
+(function () {
+  // Passos de 1px até 16 e depois maiores, para chegar a tamanhos de projeção sem muitos cliques.
+  const LEVELS = [9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 44, 48, 56, 64];
+  const DEFAULT = 14;
+  let idx = nearestLevelIndex(LEVELS, parseInt(loadSetting(KEY_FONT_SIZE), 10) || DEFAULT);
+
+  function applyIndex(i) {
+    idx = Math.min(LEVELS.length - 1, Math.max(0, i));
+    const size = LEVELS[idx];
     editor.getWrapperElement().style.fontSize = size + "px";
     editor.refresh();
     document.getElementById("font-size-display").textContent = size + "px";
-    document.getElementById("font-dec").disabled = size <= MIN;
-    document.getElementById("font-inc").disabled = size >= MAX;
+    document.getElementById("font-dec").disabled = idx === 0;
+    document.getElementById("font-inc").disabled = idx === LEVELS.length - 1;
     saveSetting(KEY_FONT_SIZE, size);
   }
 
-  document.getElementById("font-dec").addEventListener("click", () => applySize(size - STEP));
-  document.getElementById("font-inc").addEventListener("click", () => applySize(size + STEP));
+  document.getElementById("font-dec").addEventListener("click", () => applyIndex(idx - 1));
+  document.getElementById("font-inc").addEventListener("click", () => applyIndex(idx + 1));
 
   // Ctrl+- / Ctrl+=  (reset with Ctrl+0)
   document.addEventListener("keydown", (e) => {
     if (!e.ctrlKey && !e.metaKey) return;
-    if (e.key === "-" || e.key === "_") { e.preventDefault(); applySize(size - STEP); }
-    if (e.key === "+" || e.key === "=" || e.key === "NumpadAdd") { e.preventDefault(); applySize(size + STEP); }
-    if (e.key === "0") { e.preventDefault(); applySize(14); }
+    if (e.key === "-" || e.key === "_") { e.preventDefault(); applyIndex(idx - 1); }
+    if (e.key === "+" || e.key === "=" || e.key === "NumpadAdd") { e.preventDefault(); applyIndex(idx + 1); }
+    if (e.key === "0") { e.preventDefault(); applyIndex(LEVELS.indexOf(DEFAULT)); }
   });
 
-  applySize(size);
+  applyIndex(idx);
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -817,23 +827,25 @@ function applyEditorTheme() {
    Output panel — text size controls (scales the whole output area)
 ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const MIN = 80, MAX = 160, STEP = 10;
-  let pct = parseInt(loadSetting(KEY_OUTPUT_ZOOM), 10) || 100;
+  // Passos de 10% até 160% e depois maiores (até 4x).
+  const LEVELS = [60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 175, 200, 225, 250, 300, 350, 400];
+  let idx = nearestLevelIndex(LEVELS, parseInt(loadSetting(KEY_OUTPUT_ZOOM), 10) || 100);
   const body = document.getElementById("results");
 
-  function apply(p) {
-    pct = Math.min(MAX, Math.max(MIN, p));
+  function apply(i) {
+    idx = Math.min(LEVELS.length - 1, Math.max(0, i));
+    const pct = LEVELS[idx];
     body.style.zoom = pct / 100;
     document.getElementById("result-font-size-display").textContent = pct + "%";
-    document.getElementById("result-font-dec").disabled = pct <= MIN;
-    document.getElementById("result-font-inc").disabled = pct >= MAX;
+    document.getElementById("result-font-dec").disabled = idx === 0;
+    document.getElementById("result-font-inc").disabled = idx === LEVELS.length - 1;
     saveSetting(KEY_OUTPUT_ZOOM, pct);
   }
 
-  document.getElementById("result-font-dec").addEventListener("click", () => apply(pct - STEP));
-  document.getElementById("result-font-inc").addEventListener("click", () => apply(pct + STEP));
+  document.getElementById("result-font-dec").addEventListener("click", () => apply(idx - 1));
+  document.getElementById("result-font-inc").addEventListener("click", () => apply(idx + 1));
 
-  apply(pct);
+  apply(idx);
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1021,7 +1033,7 @@ function startWorker() {
   setStatus("Carregando Python…", "loading");
   updateButtons();
 
-  worker = new Worker("worker.js?v=16", { type: "module" });
+  worker = new Worker("worker.js?v=17", { type: "module" });
   worker.onmessage = ({ data }) => {
     switch (data.type) {
       case "ready":

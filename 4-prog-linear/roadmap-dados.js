@@ -30,10 +30,14 @@ window.ROADMAP_PL = [
     tipo: "parada",
     curto: "Introdução",
     titulo: "Ponto de partida",
-    texto: "Antes de resolver qualquer coisa, é preciso saber o que é otimizar. Aqui você vê onde a programação linear aparece na engenharia e aprende o vocabulário que vamos usar o semestre inteiro: variáveis de decisão, função objetivo e restrições. Comece pela apresentação e depois instale o GUSEK com a Lista 0 — você vai precisar dele já na próxima parada.",
+    texto: "Antes de resolver qualquer coisa, é preciso saber o que é otimizar."+ 
+           "Aqui você vê onde a programação linear aparece na engenharia e aprende o vocabulário que vamos usar o "+
+           "semestre inteiro: variáveis de decisão, função objetivo e restrições. Comece pela apresentação: nela você vai entender todo o contexto de criação da disciplina"+
+           ", bem como identificar o que é um modelo de otimização. Você pode usar o Solver Online para resolver esses modelos e conferir se o resultado bate com o que você esperava.",
     materiais: [
       { tipo: "apresentacao", rotulo: "Introdução à PL", ref: "m-apres-1-0", url: "https://alexandrechecoli.github.io/4-prog-linear/Materiais/Apresentacoes/1.0 - IntroPL.pdf" },
-      { tipo: "lista", rotulo: "Lista 0 — Introdução e GUSEK", ref: "m-lista-0", url: "https://alexandrechecoli.github.io/4-prog-linear/Materiais/Listas/L0_ListaAulaOnline.pdf" }
+      { tipo: "lista", rotulo: "Lista 0 — Introdução e GUSEK", ref: "m-lista-0", url: "https://alexandrechecoli.github.io/4-prog-linear/Materiais/Listas/L0_ListaAulaOnline.pdf" },
+      { tipo: "ferramenta", rotulo: "Solver Online", ref: "m-solver", url: "https://alexandrechecoli.github.io/4-prog-linear/Apps/solver.html" },
     ]
   },
 

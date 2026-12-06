@@ -1,0 +1,152 @@
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option solution_file to "C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\test.sol"
+LP test has 2 rows; 2 cols; 4 nonzeros
+Coefficient ranges:
+  Matrix  [1e+00, 3e+00]
+  Cost    [2e+00, 3e+00]
+  Bound   [1e+01, 1e+01]
+  RHS     [4e+00, 6e+00]
+Presolving model
+2 rows, 2 cols, 4 nonzeros 0s
+2 rows, 2 cols, 4 nonzeros 0s
+Presolve reductions: rows 2(-0); columns 2(-0); nonzeros 4(-0) - Not reduced
+Problem not reduced by presolve: solving the LP
+Using dual simplex solver
+  Iteration        Objective     Infeasibilities num(sum)
+          0     0.0000000000e+00 Ph1: 0(0) 0.0s
+          2     1.2000000000e+01 Pr: 0(0) 0.0s
+
+Model name          : test
+Model status        : Optimal
+Simplex   iterations: 2
+Objective value     :  1.2000000000e+01
+P-D objective error :  0.0000000000e+00
+HiGHS run time      :          0.00
+Writing the solution to C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\test.sol
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option write_solution_style to 1
+Set option solution_file to "C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\test_pretty.sol"
+LP test has 2 rows; 2 cols; 4 nonzeros
+Coefficient ranges:
+  Matrix  [1e+00, 3e+00]
+  Cost    [2e+00, 3e+00]
+  Bound   [1e+01, 1e+01]
+  RHS     [4e+00, 6e+00]
+Presolving model
+2 rows, 2 cols, 4 nonzeros 0s
+2 rows, 2 cols, 4 nonzeros 0s
+Presolve reductions: rows 2(-0); columns 2(-0); nonzeros 4(-0) - Not reduced
+Problem not reduced by presolve: solving the LP
+Using dual simplex solver
+  Iteration        Objective     Infeasibilities num(sum)
+          0     0.0000000000e+00 Ph1: 0(0) 0.0s
+          2     1.2000000000e+01 Pr: 0(0) 0.0s
+
+Model name          : test
+Model status        : Optimal
+Simplex   iterations: 2
+Objective value     :  1.2000000000e+01
+P-D objective error :  0.0000000000e+00
+HiGHS run time      :          0.00
+Writing the solution to C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\test_pretty.sol
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option write_solution_style to 1
+Set option solution_file to "C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\infeasible.sol"
+LP infeasible has 2 rows; 1 col; 2 nonzeros
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+00]
+  Bound   [0e+00, 0e+00]
+  RHS     [2e+00, 5e+00]
+Presolving model
+Problem status detected on presolve: Infeasible
+Model name          : infeasible
+Model status        : Infeasible
+Objective value     :  0.0000000000e+00
+HiGHS run time      :          0.00
+Writing the solution to C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\infeasible.sol
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option write_solution_style to 1
+Set option solution_file to "C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\unbounded.sol"
+LP unbounded has 1 row; 1 col; 1 nonzero
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+00, 1e+00]
+  Bound   [0e+00, 0e+00]
+  RHS     [0e+00, 0e+00]
+Presolving model
+Problem status detected on presolve: Primal infeasible or unbounded
+Solving the original LP with primal simplex to determine infeasible or unbounded
+Using primal simplex solver
+  Iteration        Objective     Infeasibilities num(sum)
+          0    -4.7278082066e-07 Pr: 0(0); Du: 1(1) 0.0s
+          0     0.0000000000e+00 Pr: 0(0); Du: 1(1) 0.0s
+Model name          : unbounded
+Model status        : Unbounded
+Objective value     :  0.0000000000e+00
+P-D objective error :               inf
+HiGHS run time      :          0.00
+Writing the solution to C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\unbounded.sol
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option write_solution_style to 1
+Set option solution_file to "C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\mip.sol"
+MIP mip has 2 rows; 2 cols; 4 nonzeros; 2 integer variables (0 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 3e+00]
+  Cost    [2e+00, 3e+00]
+  Bound   [1e+01, 1e+01]
+  RHS     [4e+00, 6e+00]
+Presolving model
+2 rows, 2 cols, 4 nonzeros 0s
+0 rows, 0 cols, 0 nonzeros 0s
+Presolve reductions: rows 0(-2); columns 0(-2); nonzeros 0(-4) - Reduced to empty
+Presolve: Optimal
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   12              12                 0.00%        0      0      0         0     0.0s
+
+Solving report
+  Model             mip
+  Status            Optimal
+  Primal bound      12
+  Dual bound        12
+  Gap               0% (tolerance: 0.01%)
+  P-D integral      0
+  Solution status   feasible
+                    12 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.00
+                    0.00 (Presolve)
+                    0.00 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0
+  LP iterations     0
+Writing the solution to C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\mip.sol
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+Command line parsed using CLI11 2.5.0: Copyright (c) 2017-2025 University of Cincinnati
+Set option write_solution_style to 1
+Set option solution_file to "C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\bad.sol"
+ERROR:   Parser error reading C:\Users\x-eco\AppData\Local\Temp\claude\C--Users-x-eco-OneDrive---ufpr-br-Documentos-Alexandre-Web-ClaudeApps-LocalHighs\ddbf5e52-d8a3-4311-aa05-782860c26278\scratchpad\bad.lp
+Error loading file
