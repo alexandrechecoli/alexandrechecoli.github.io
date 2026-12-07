@@ -1,6 +1,6 @@
 /* global CodeMirror */
-import { EXAMPLES } from "./examples.js?v=17";
-import { DOC_PAGES, HIGHSPY_WORDS, initHelp, openHelp, openHelpPage } from "./help.js?v=17";
+import { EXAMPLES } from "./examples.js?v=18";
+import { DOC_PAGES, HIGHSPY_WORDS, initHelp, openHelp, openHelpPage } from "./help.js?v=18";
 
 // Chaves do localStorage (sempre em try/catch: pode estar bloqueado).
 const KEY_CODE = "webpython.code"; // versão antiga, de antes das abas: só é lida na migração
@@ -1033,7 +1033,7 @@ function startWorker() {
   setStatus("Carregando Python…", "loading");
   updateButtons();
 
-  worker = new Worker("worker.js?v=17", { type: "module" });
+  worker = new Worker("worker.js?v=18", { type: "module" });
   worker.onmessage = ({ data }) => {
     switch (data.type) {
       case "ready":

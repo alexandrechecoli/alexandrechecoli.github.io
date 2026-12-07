@@ -24,6 +24,8 @@ Duas regras resumem a tabela:
 - **cada ∀ vira um `for`** que fica *fora* do `addConstr`, e cada volta do laço cria uma restrição;
 - **cada ∑ vira um `sum(... for ...)`** que fica *dentro* da expressão.
 
+A tabela usa a forma curta, com [compreensões](py-compreensoes.md). Cada linha dela também pode ser escrita com laços `for` comuns, acumulando o ∑ em uma variável que começa em zero; veja [Montar o modelo com laços for](py-modelo-lacos.md).
+
 ## Os conjuntos
 
 Prefira os nomes de verdade (`"Curitiba"`, `"mesa"`) a números: a saída fica legível e não há o risco de trocar o índice. Quando os elementos são mesmo numerados de 1 a *m*, `range(1, m + 1)` gera exatamente 1, 2, …, *m*.

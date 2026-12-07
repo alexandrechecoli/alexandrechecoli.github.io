@@ -85,4 +85,5 @@ A oferta total (900) é igual à demanda total (900), então todas as fábricas 
 - Aumente a demanda de SP para 400. A demanda total passa da oferta e o status vira `Infeasible`.
 - Reduza a demanda de POA para 150 e veja qual fábrica fica com sobra.
 - Proíba a rota Curitiba → RJ com `h.addConstr(x["Curitiba", "RJ"] == 0)` e compare o custo.
+- A página [Montar o modelo com laços for](py-modelo-lacos.md#exemplo-completo-transporte-so-com-lacos) traz este mesmo modelo escrito só com laços `for`, sem compreensões nem `sum`.
 - O exemplo [Transporte com arquivos de dados (CSV)](ex-transporte-csv.md) é este mesmo modelo, com os dados em abas de dados.

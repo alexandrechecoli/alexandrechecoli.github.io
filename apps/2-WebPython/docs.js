@@ -35,6 +35,13 @@ export const DOC_PAGES = [
       "dicionário", "dicionario", "tupla", "lista", "conjunto", "Scripting.Dictionary"],
   },
   {
+    id: "py-modelo-lacos",
+    section: "Python básico",
+    title: "Montar o modelo com laços for",
+    summary: "Variáveis, somatórios, restrições e objetivo escritos só com for e um acumulador, como no VBA.",
+    keywords: ["laço", "laco", "loop", "acumulador", "acumular", "somatório com for", "+="],
+  },
+  {
     id: "py-compreensoes",
     section: "Python básico",
     title: "Compreensões de listas e dicionários",

@@ -47,22 +47,36 @@ abre_fabrica = h.addBinary(name="abre_fabrica")
 
 ## Várias variáveis de uma vez
 
-O jeito mais comum é montar um dicionário ou uma lista com o próprio Python:
+O jeito mais comum é montar um dicionário ou uma lista com o próprio Python. Com laços `for`, o dicionário começa vazio e recebe uma variável a cada volta:
 
 ```python
 fabricas = ["Curitiba", "Joinville"]
 centros = ["SP", "RJ", "BH"]
 
 # Dicionário indexado por pares (i, j)
-x = {(i, j): h.addVariable(lb=0, name=f"x_{i}_{j}")
-     for i in fabricas for j in centros}
+x = {}
+for i in fabricas:
+    for j in centros:
+        x[i, j] = h.addVariable(lb=0, name=f"x_{i}_{j}")
 
 # Lista de binárias
 itens = ["barraca", "lanterna", "livro"]
-leva = [h.addBinary(name=item) for item in itens]
+leva = []
+for item in itens:
+    leva.append(h.addBinary(name=item))
 ```
 
 Depois, `x["Curitiba", "SP"]` e `leva[0]` são as variáveis.
+
+As mesmas variáveis, cada coleção em uma linha, com [compreensões](py-compreensoes.md):
+
+```python
+x = {(i, j): h.addVariable(lb=0, name=f"x_{i}_{j}")
+     for i in fabricas for j in centros}
+leva = [h.addBinary(name=item) for item in itens]
+```
+
+A página [Montar o modelo com laços for](py-modelo-lacos.md) mostra o modelo inteiro escrito com laços.
 
 ### `h.addVariables(*índices, lb=0, ub=inf, type=kContinuous, name_prefix=None)`
 

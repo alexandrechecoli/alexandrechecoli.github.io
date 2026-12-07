@@ -30,17 +30,35 @@ r_marcenaria = h.addConstr(2 * x + y <= 100, name="marcenaria")
 
 ## Somatórios
 
-Para somar muitas variáveis, use o `sum` do Python com um laço dentro:
+Para somar muitas variáveis, acumule a soma em um laço, parcela por parcela, a partir de zero:
 
 ```python
 # Tudo o que sai da fábrica i não passa da oferta dela
 for i in fabricas:
+    saida = 0                          # zera para cada fábrica
+    for j in centros:
+        saida = saida + x[i, j]        # acumula o somatório em j
+    h.addConstr(saida <= oferta[i], name=f"oferta_{i}")
+```
+
+O acumulador é zerado **dentro** do laço de fora, e o `addConstr` fica alinhado com o `for j`, fora dele. A página [Montar o modelo com laços for](py-modelo-lacos.md) explica cada recuo e os erros mais comuns.
+
+O `sum` do Python com um `for` dentro faz o mesmo em uma linha (veja [Compreensões](py-compreensoes.md#somatorios-sum-com-um-for-dentro)):
+
+```python
+for i in fabricas:
     h.addConstr(sum(x[i, j] for j in centros) <= oferta[i], name=f"oferta_{i}")
 ```
 
-Com coeficientes, multiplique dentro do `sum`:
+Com coeficientes, multiplique cada parcela:
 
 ```python
+peso_total = 0
+for k in itens:
+    peso_total = peso_total + peso[k] * leva[k]
+h.addConstr(peso_total <= capacidade, name="capacidade")
+
+# ou, em uma linha:
 h.addConstr(sum(peso[k] * leva[k] for k in itens) <= capacidade, name="capacidade")
 ```
 
@@ -56,7 +74,7 @@ h.addConstr(h.qsum(x[i, j] for j in centros) <= oferta[i])
 
 ### `h.addConstrs(expressões)`
 
-Recebe um gerador de restrições e adiciona todas. Equivale ao laço com `addConstr`.
+Recebe um gerador de restrições e adiciona todas. Equivale ao laço com `addConstr`; o laço é mais fácil de ler e deixa dar um nome a cada restrição.
 
 ```python
 h.addConstrs(sum(x[i, j] for i in fabricas) >= demanda[j] for j in centros)

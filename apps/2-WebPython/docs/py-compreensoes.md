@@ -4,6 +4,8 @@ Uma **compreensão** (*comprehension*) cria uma lista ou um dicionário em uma l
 
 Não há nada parecido no VBA. Em cada caso abaixo, o laço comum vem antes, para mostrar que a compreensão faz exatamente a mesma coisa.
 
+As compreensões são um atalho, não uma obrigação: um modelo inteiro pode ser escrito só com laços `for`, como mostra [Montar o modelo com laços for](py-modelo-lacos.md).
+
 ## Compreensão de lista
 
 Com um laço comum, uma lista nova é criada vazia e preenchida com `append`:

@@ -12,7 +12,18 @@ h.maximize(40 * mesas + 30 * cadeiras)
 
 ### `h.minimize(expressão)`
 
-O mesmo, minimizando.
+O mesmo, minimizando. Com muitas parcelas, a expressão pode ser acumulada antes, em um laço:
+
+```python
+custo_total = 0
+for i in fabricas:
+    for j in centros:
+        custo_total = custo_total + custo[i][j] * x[i, j]
+
+h.minimize(custo_total)
+```
+
+Ou, em uma linha, com `sum` (veja [Compreensões](py-compreensoes.md)):
 
 ```python
 h.minimize(sum(custo[i][j] * x[i, j] for i in fabricas for j in centros))
