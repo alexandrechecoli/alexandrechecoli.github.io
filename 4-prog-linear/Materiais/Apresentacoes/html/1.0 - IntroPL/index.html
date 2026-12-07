@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introdução à Programação Linear</title>
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="css/beamer.css">
+<style>
+.c-gray { color: #808080; }
+</style>
+<style id="ajustes-aula10">
+/* capa sem figura: o TeX centraliza o bloco título/autor/data (PDF: linhas de base 81.3 / 119.51 / 161.56) */
+.frame.titlepage .fc::before { height: 67.05pt; }
+.frame.titlepage .tp-date { position: relative; top: 0.26pt; }
+/* sumário (9 seções): mesmo passo do PDF (23.33pt), 4.61pt mais baixo (o artefato das aulas 3 e 3.1 de MH) */
+.frame.toc .fc { transform: translateY(4.61pt); }
+/* nota de minipage dentro de block (frames 27 e 52) */
+.fnm.mp { font-family: "LM Sans 8"; font-style: italic; }
+.mpfn { position: relative; margin-top: 6.94pt; padding-top: 1.39pt; }
+.mpfn::before { content: ""; position: absolute; left: 0; top: 0; width: 161.49pt; height: 0.4pt; background: #000; }
+.mpfn .fn { font: 400 8.97pt/10.96pt "LM Sans 9", sans-serif; text-align: left; margin: 0; white-space: nowrap; }
+.mpfn .fn b { font-family: "LM Sans"; }
+.mpfn .fn-mark { display: inline-block; width: 16.59pt; text-align: right; font: italic 400 5.98pt/0 "LM Sans 8", sans-serif;
+  vertical-align: 3.81pt; }
+.block-body.rag { text-align: left; }
+/* frame 52: a nota (2 linhas no PDF) quebra como texto normal, alinhada à esquerda */
+.frame.f52 .mpfn .fn { white-space: normal; }
+/* frame 59: os espaços em volta do sistema (cases dentro do item) são maiores no HTML; posições do PDF */
+.frame.f59 .itemz > li:nth-child(-n+2) { position: relative; top: 6.76pt; }
+.frame.f59 .itemz .eq { position: relative; top: -8.56pt; }
+.frame.f59 .itemz > li:nth-child(3) { position: relative; top: -8.42pt; }
+/* frame 65: modelo centralizado na caixa (ntering); texto do passo 3 em small com o espaço entre linhas do small */
+.frame.f65 .tcb p { text-align: center; margin-top: -24.8pt; margin-bottom: -2.2pt; }   /* o alignedat do KaTeX deixa ~25pt vazios em cima */
+.frame.f65 .fc > p:last-of-type { font-size: 9.96pt; line-height: 11.955pt; }   /* mesma fonte do span: a linha não cresce (last-of-type: depois dele vêm os span.anim) */
+.frame.f7 .fc > .center:has(.minipage) { position: relative; top: -2.49pt; }   /* figure + center: no TeX os dois espaços não se somam (vale o maior) */
+/* frame 77 (aulas): o 1º block fica 3.1pt mais alto que no PDF em relação ao 2º */
+.frame.f77 .block:first-child { position: relative; top: 3.10pt; }
+/* frame 74 (HiGHS): posições do PDF; columns[T] alinha o topo do título do block com o da tcolorbox */
+.frame.f74 .fc > p:first-child { position: relative; top: -1.92pt; }
+/* força bruta (frames 45-48), columns[T]: no PDF a pergunta termina com a lista de dentro já em \small, e as linhas
+   dela ficam a 11.955pt; a explicação (\small) e a hipótese (\footnotesize) com o espaço entre linhas delas */
+.frame.f45 .column:first-child, .frame.f46 .column:first-child, .frame.f47 .column:first-child,
+.frame.f48 .column:first-child { transform: translateY(-7.43pt); }
+.frame.f45 .column:last-child, .frame.f46 .column:last-child, .frame.f47 .column:last-child,
+.frame.f48 .column:last-child { transform: translateY(-3.56pt); }
+.frame.f45 .column:first-child li li, .frame.f46 .column:first-child li li, .frame.f47 .column:first-child li li,
+.frame.f48 .column:first-child li li { position: relative; top: 1.61pt; }
+.frame.f45 .column:first-child > p, .frame.f46 .column:first-child > p, .frame.f47 .column:first-child > p,
+.frame.f48 .column:first-child > p { position: relative; top: 8.35pt; }
+.frame.f48 .column:first-child > p { top: 9.70pt; }
+.frame.f48 .column:first-child > .itemz { position: relative; top: 1.50pt; }   /* a pergunta do 48 (linhas montadas à mão) não tem o strut do 10^40 */
+/* frame 44: o 70! por extenso (tabular em \small): linhas a 11.955pt, como no TeX */
+.frame.f44 .tab { line-height: 8.37pt; }
+.frame.f44 .tab .td { height: 8.37pt; padding-bottom: 3.59pt; }   /* 0.7 e 0.3 do aselineskip do \small */
+.frame.f44 .fc > .center { padding: 1.88pt 0 1.36pt; }   /* vãos do PDF (o frame é centralizado na vertical) */
+.frame.f45 .column:first-child > .itemz > li, .frame.f46 .column:first-child > .itemz > li,
+.frame.f47 .column:first-child > .itemz > li, .frame.f48 .column:first-child > .itemz > li { line-height: 11.955pt; }
+.frame.f45 .column:first-child b, .frame.f46 .column:first-child b, .frame.f47 .column:first-child b,
+.frame.f48 .column:first-child b { line-height: 0; }   /* a caixa do negrito passava da linha apertada */
+.frame.f45 .column:first-child > p, .frame.f46 .column:first-child > p, .frame.f47 .column:first-child > p,
+.frame.f48 .column:first-child > p { font-size: 9.96pt; line-height: 11.955pt; }   /* \small: a fonte do próprio <p> */
+.frame.f47 .column:first-child > p:has(.sz-footnotesize), .frame.f48 .column:first-child > p:has(.sz-footnotesize) {
+  font-size: 8.97pt; line-height: 10.96pt; }
+/* frame 78 (bibliografia): texto, tabela e livros com os vãos do PDF */
+.frame.f78 img[src$="tab4.svg"] { position: relative; top: 1.46pt; }
+.frame.f78 img[src$="livros.png"] { position: relative; top: 5.40pt; }
+/* frame 51: legenda do cartão */
+.frame.f51 .fc > .ctrgrp:last-child { position: relative; top: 2.52pt; }
+.frame.f74 .column:first-child { transform: translateY(-9.40pt); }
+.frame.f74 .column:last-child { transform: translateY(3.60pt); }
+.frame.f74 .fc > .ctrgrp:last-child { position: relative; top: 5.70pt; }
+/* frame 50 (confronto): posições do PDF (ajustes item 11) */
+.confronto { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.confronto > * { position: absolute; margin: 0; }
+.confronto .cf-nome { font-size: 9.96pt; line-height: 0; white-space: nowrap; }
+.confronto .cf-txt { width: 133.22pt; font-size: 9.96pt; line-height: 11.955pt; }
+.confronto .cf-txt > span { display: block; white-space: nowrap; word-spacing: -0.9pt; text-align: justify; text-align-last: justify; }
+/* linha montada à mão (item 12): uma linha só, justificada */
+.l1 { display: block; white-space: nowrap; text-align: justify; text-align-last: justify; }
+.confronto .cf-txt > span:last-child { text-align-last: left; }
+.confronto .cf-vs { font-size: 32.73pt; line-height: 0; }
+.confronto .cf-desig { display: block; line-height: 0; }
+/* columns[T] com \hfill explícito entre as colunas (frames 28 e 29): o vão do meio é o dobro dos de fora
+   (PDF: 16.49 | col | 32.99 | col | 16.49) e as colunas se alinham pelo topo; a figura (dentro de figure)
+   fica 11.55pt abaixo do topo do bloco. Margens do center zeradas (o shrinkToFit às vezes as zerava) */
+.frame.f28 .columns, .frame.f29 .columns { align-items: flex-start; justify-content: space-between;
+  padding: 0 16.49pt; box-sizing: border-box; }
+.frame.f28 .column:first-child, .frame.f29 .column:first-child { position: relative; top: 11.55pt; }
+.frame.f28 .column .center, .frame.f29 .column .center { margin: 0 !important; }
+/* figuras de um passo só empilhadas (item 9b) depois de \centering\input{tabN}: no PDF a tabela fica 1.82pt à
+   direita do centro (o espaço do fim de linha antes da tabela) */
+.frame.f15 .pilha, .frame.f17 .pilha, .frame.f24 .pilha { margin-right: 3.64pt; }
+/* designação (frames 39-42), columns[T]: o texto e o desenho ficam mais baixos que no PDF, cada um com o seu
+   deslocamento (o desenho na mesma posição nos 4 frames, como no PDF) */
+.frame.f39 .column:first-child, .frame.f40 .column:first-child, .frame.f41 .column:first-child,
+.frame.f42 .column:first-child { transform: translateY(-10.97pt); }
+.frame.f39 .column:last-child, .frame.f40 .column:last-child, .frame.f41 .column:last-child,
+.frame.f42 .column:last-child { transform: translateY(-7.31pt); }
+.frame.f43 .fc > p:not(.imgs) { position: relative; top: 2.29pt; }
+.frame.f17 .tcb p[data-only="2"] { position: relative; top: 0.60pt; }
+/* desenhos em TikZ seguidos de \vspace + tcolorbox (frames 9-14 e 16): no PDF o vão é ~4pt maior */
+.frame.f9 .tcb, .frame.f10 .tcb, .frame.f11 .tcb, .frame.f13 .tcb, .frame.f14 .tcb { position: relative; top: 4.04pt; }
+.frame.f16 .tcb { position: relative; top: 3.99pt; } .frame.f12 .tcb { position: relative; top: 4.45pt; }
+.frame.f4 .fc { transform: translateY(1.16pt); }
+.frame.f6 .fc { transform: translateY(1.21pt); }
+.frame.f7 .fc { transform: translateY(1.10pt); }
+.frame.f9 .fc { transform: translateY(-2.48pt); }
+.frame.f10 .fc { transform: translateY(-2.48pt); }
+.frame.f11 .fc { transform: translateY(-2.48pt); }
+.frame.f12 .fc { transform: translateY(-2.48pt); }
+.frame.f13 .fc { transform: translateY(-2.48pt); }
+.frame.f14 .fc { transform: translateY(-2.48pt); }
+.frame.f15 .fc { transform: translateY(-0.95pt); }
+.frame.f16 .fc { transform: translateY(-1.26pt); }
+.frame.f17 .fc { transform: translateY(-2.51pt); }
+.frame.f18 .fc { transform: translateY(-2.50pt); }
+.frame.f19 .fc { transform: translateY(-2.50pt); }
+.frame.f20 .fc { transform: translateY(-2.50pt); }
+.frame.f21 .fc { transform: translateY(-2.50pt); }
+.frame.f22 .fc { transform: translateY(-2.50pt); }
+.frame.f23 .fc { transform: translateY(-2.50pt); }
+.frame.f24 .fc { transform: translateY(-0.95pt); }
+.frame.f26 .fc { transform: translateY(1.62pt); }
+.frame.f27 .fc { transform: translateY(0.59pt); }
+.frame.f28 .fc { transform: translateY(-9.80pt); }
+.frame.f29 .fc { transform: translateY(-7.49pt); }
+.frame.f36 .fc { transform: translateY(-0.68pt); }
+.frame.f38 .fc { transform: translateY(0.70pt); }
+.frame.f43 .fc { transform: translateY(-0.87pt); }
+.frame.f44 .fc { transform: translateY(0.60pt); }
+.frame.f49 .fc { transform: translateY(1.07pt); }
+.frame.f53 .fc { transform: translateY(0.66pt); }
+.frame.f57 .fc { transform: translateY(4.14pt); }
+.frame.f60 .fc { transform: translateY(-1.78pt); }
+.frame.f63 .fc { transform: translateY(0.68pt); }
+.frame.f65 .fc { transform: translateY(0.67pt); }
+.frame.f66 .fc { transform: translateY(0.72pt); }
+.frame.f71 .fc { transform: translateY(-13.91pt); }
+.frame.f73 .fc { transform: translateY(-0.43pt); }
+.frame.f75 .fc { transform: translateY(1.45pt); }
+.frame.f77 .fc { transform: translateY(0.70pt); }
+.frame.f78 .fc { transform: translateY(-3.14pt); }
+.frame.f79 .fc { transform: translateY(0.73pt); }
+.frame.f82 .fc { transform: translateY(0.69pt); }
+</style>
+</head>
+<body data-author="Alexandre Checoli Choueiri" data-shorttitle="DEP - UFPR : Introdução à Programação Linear">
+<main id="deck">
+
+<section class="frame titlepage notitle f1">
+<div class="fc">
+<div class="tp-title">Introdução à Programação Linear</div>
+<div class="tp-author">Alexandre Checoli Choueiri</div>
+<div class="tp-date">05/12/2026</div>
+</div>
+</section>
+
+<section class="frame toc notitle f2">
+<div class="fc">
+<div class="toc-item"><span class="toc-num">1</span><span class="toc-txt">O Conceito da PL</span></div>
+<div class="toc-gap"></div><div class="toc-item"><span class="toc-num">2</span><span class="toc-txt">Exemplos</span></div>
+<div class="toc-gap"></div><div class="toc-item"><span class="toc-num">3</span><span class="toc-txt">História, influências &amp; influenciados</span></div>
+<div class="toc-gap"></div><div class="toc-item"><span class="toc-num">4</span><span class="toc-txt">Modelando um problema</span></div>
+<div class="toc-gap"></div><div class="toc-item"><span class="toc-num">5</span><span class="toc-txt">Após a programação linear</span></div>
+<div class="toc-gap"></div><div class="toc-item"><span class="toc-num">6</span><span class="toc-txt">Minha relação com a otimização</span></div>
+<div class="toc-gap"></div><div class="toc-item"><span class="toc-num">7</span><span class="toc-txt">O resumo da ópera</span></div>
+<div class="toc-gap"></div><div class="toc-item"><span class="toc-num">8</span><span class="toc-txt">Sobre o curso</span></div>
+<div class="toc-gap"></div><div class="toc-item"><span class="toc-num">9</span><span class="toc-txt">Exercícios</span></div>
+</div>
+</section>
+
+<section class="frame sec notitle f3" data-section="O Conceito da PL">
+<div class="fc"><div class="sec-title">O Conceito da PL</div></div>
+</section>
+
+<section class="frame only-title f4" data-section="O Conceito da PL">
+<header class="ft"><h2>O conceito da PL</h2></header>
+<div class="fc">
+<div class="block tc"><div class="block-title tc"><b>O problema de programação</b></div><div class="block-body"><p>Muitas situações exigem a <b>escolha de um plano de ação entre vários possíveis</b>, sendo que cada um usa uma quantidade de <b>recursos limitados</b>. A cada plano (também chamado de <b>programa</b> ou <b>solução</b>) está associado um <b>resultado</b>, que se deseja otimizar. Qual é o melhor programa?</p></div></div>
+</div>
+</section>
+
+<section class="frame t only-title f5" data-section="O Conceito da PL">
+<header class="ft"><h2>O conceito da PL</h2></header>
+<div class="fc">
+<div class="tcb jus"><ul class="itemz jus">
+<li data-on="2-">Você precisa estudar para a semana de provas: quanto tempo dedicar a cada disciplina?
+<ol class="enum jus">
+<li data-on="3-"><span class="c-myblue">Restrições de recursos: <span data-only="4-"><b>tempo</b>.</span></span></li>
+<li data-on="5-"><span class="c-myblue">Resultado a otimizar: <span data-only="6-"><b>soma das notas nas provas</b>.</span></span></li>
+<li data-on="7-"><span class="c-myblue">Exemplo de plano: <span data-only="8-"><b>2&nbsp;h de PO, 0.5&nbsp;h de Ergonomia, 3&nbsp;h de Cálculo</b>.</span></span></li>
+</ol></li>
+</ul></div>
+<div class="tcb jus"><ul class="itemz jus">
+<li data-on="2-">Você precisa decidir quanto produzir de 3 produtos, que usam as mesmas matérias-primas (MP) e são vendidos a preços fixos. Quanto produzir de cada um?
+<ol class="enum jus">
+<li data-on="9-"><span class="c-myblue">Restrições de recursos: <span data-only="10-"><b>quantidades de MP disponíveis</b>.</span></span></li>
+<li data-on="9-"><span class="c-myblue">Resultado a otimizar: <span data-only="11-"><b>soma do lucro pela venda dos produtos</b>.</span></span></li>
+<li data-on="9-"><span class="c-myblue">Exemplo de plano: <span data-only="12-"><b>2 un. de P1, 3 un. de P2, 0 un. de P3</b>.</span></span></li>
+</ol></li>
+</ul></div>
+<span class="anim dieta-host" data-anim="suave" data-state="1,2,3,4,5,6,7,8,9,10,11,12"></span>
+</div>
+</section>
+
+<section class="frame only-title f6" data-section="O Conceito da PL">
+<header class="ft"><h2>O conceito da PL</h2></header>
+<div class="fc jus">
+<div class="tcb jus"><p>Se pudermos representar o problema matematicamente, temos um problema de <b>programação matemática</b>. Se as funções/equações/inequações usadas na representação forem todas lineares, temos um problema de <b><span class="c-myblue">programação linear</span></b>.</p></div>
+</div>
+</section>
+
+<section class="frame only-title f7" data-section="O Conceito da PL">
+<header class="ft"><h2>O conceito da PL</h2></header>
+<div class="fc jus">
+<p>O processo de traduzir um problema (um sistema do mundo real) em um modelo matemático é chamado de <b>modelagem</b> matemática.</p>
+<div class="center"><p class="imgs"><span class="igc" style="width:296.88pt;height:55.24pt"><span class="anim rv" data-anim="revela" data-rv="modelagem" data-from="vazio" data-state="m"><img class="ig" src="img/modelagem.svg" style="width:296.88pt;height:120.04pt;margin:-0.00pt 0 0 -0.00pt" alt=""></span></span></p></div>
+<div class="center"><div class="minipage jus" style="width:250.29pt"><p class="sz-small">OBS: nesta etapa ainda não sabemos qual plano devemos seguir; apenas representamos o problema formalmente, por meio da matemática.</p></div></div>
+</div>
+</section>
+
+<section class="frame sec notitle f8" data-section="Exemplos">
+<div class="fc"><div class="sec-title">Exemplos</div></div>
+</section>
+
+<section class="frame t only-title f9" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: o problema da distribuição</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim usa" data-anim="usa" data-from="m0" data-state="m1"><img class="ig" src="img/tikz/mapa-1.svg" style="width:251.09pt;height:123.85pt;margin:0.00pt -12.00pt 0.00pt 0.00pt" alt=""></span></p></div>
+<div class="vsp" style="height:7.09pt"></div>
+<div class="tcb jus"><p>Uma empresa dos EUA tem 3 fábricas de sardinha em lata, cada uma num porto, onde as sardinhas são pescadas e enlatadas. Cada fábrica tem uma <b>capacidade de fornecimento</b> (em toneladas).</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f10" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: o problema da distribuição</h2></header>
+<div class="fc">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim usa" data-anim="usa" data-from="m1" data-state="m2"><img class="ig" src="img/tikz/mapa-2.svg" style="width:251.09pt;height:123.85pt;margin:0.00pt -12.00pt 0.00pt 0.00pt" alt=""></span></p></div>
+<div class="vsp" style="height:7.09pt"></div>
+<div class="tcb jus"><p>As fábricas devem transportar as latas de sardinha para <b>suprir a demanda</b> de 5 depósitos (também em toneladas).</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f11" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: o problema da distribuição</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim usa" data-anim="usa" data-from="m2" data-state="m3"><img class="ig" src="img/tikz/mapa-3.svg" style="width:251.09pt;height:123.85pt;margin:0.00pt -12.00pt 0.00pt 0.00pt" alt=""></span></p></div>
+<div class="vsp" style="height:7.09pt"></div>
+<div class="tcb jus"><p>Existe também um <b>custo unitário</b> (por tonelada) para o transporte das latas de cada fábrica para cada depósito, proporcional à distância entre os locais.</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f12" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: o problema da distribuição</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><img class="ig" src="img/tikz/mapa-3.svg" style="width:251.09pt;height:123.85pt;margin:0.00pt -12.00pt 0.00pt 0.00pt" alt=""></p></div>
+<div class="vsp" style="height:7.09pt"></div>
+<div class="tcb jus"><p>É possível enxergar um problema de <b>programação matemática</b> aqui? Quais são as decisões envolvidas?</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f13" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: o problema da distribuição</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><img class="ig" src="img/tikz/mapa-3.svg" style="width:251.09pt;height:123.85pt;margin:0.00pt -12.00pt 0.00pt 0.00pt" alt=""></p></div>
+<div class="vsp" style="height:7.09pt"></div>
+<div class="tcb jus"><p><span class="c-brickred">Qual deve ser o plano de transporte, para que todas as demandas sejam atendidas, sem exceder as capacidades das fábricas, ao menor custo possível?</span></p></div>
+</div>
+</section>
+
+<section class="frame t only-title f14" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: o problema da distribuição</h2></header>
+<div class="fc">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim usa" data-anim="usa" data-from="m3" data-state="m4"><img class="ig" src="img/tikz/mapa-4.svg" style="width:251.09pt;height:123.85pt;margin:0.00pt -12.00pt 0.00pt 0.00pt" alt=""></span></p></div>
+<div class="vsp" style="height:7.09pt"></div>
+<div class="tcb jus"><p>Um possível programa é mostrado acima: cada seta é uma rota usada, e todas as demandas são atendidas.</p></div>
+</div>
+</section>
+
+<section class="frame only-title f15" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: análise</h2></header>
+<div class="fc">
+<p class="imgs"><span class="pilha"><img data-on="1" class="ig" src="img/tikz/tab1-1.svg" style="width:385.44pt;height:170.29pt" alt=""><img data-on="2" class="ig" src="img/tikz/tab1-2.svg" style="width:385.44pt;height:170.29pt" alt=""><img data-on="3" class="ig" src="img/tikz/tab1-3.svg" style="width:385.44pt;height:170.29pt" alt=""><img data-on="4" class="ig" src="img/tikz/tab1-4.svg" style="width:385.44pt;height:170.29pt" alt=""><img data-on="5" class="ig" src="img/tikz/tab1-5.svg" style="width:385.44pt;height:170.29pt" alt=""><img data-on="6" class="ig" src="img/tikz/tab1-6.svg" style="width:385.44pt;height:170.29pt" alt=""></span></p>
+<span class="anim dieta-host" data-anim="suave" data-state="1,2,3,4,5,6"></span>
+</div>
+</section>
+
+<section class="frame t only-title f16" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: o problema como uma rede</h2></header>
+<div class="fc">
+<p class="imgs"><img class="ig" src="img/tikz/tikz-1.svg" style="width:324.42pt;height:95.03pt" alt=""></p>
+<div class="vsp" style="height:8.50pt"></div>
+<div class="tcb jus"><p>Cada seta \((i, j)\) é uma rota, com um custo unitário \(c_{ij}\) e uma decisão \(x_{ij}\): quantas toneladas levar da fábrica \(i\) ao depósito \(j\). São \(3 \times 5 = 15\) decisões.</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f17" data-section="Exemplos">
+<header class="ft"><h2>Exemplo I: os custos</h2></header>
+<div class="fc">
+<div class="vsp" style="height:5.67pt"></div>
+<p class="imgs"><span class="pilha"><img data-on="1" class="ig" src="img/tikz/custos-1.svg" style="width:326.25pt;height:112.80pt;margin:0.00pt 0.00pt -1.00pt 0.00pt" alt=""><img data-on="2" class="ig" src="img/tikz/custos-2.svg" style="width:326.25pt;height:112.80pt;margin:0.00pt 0.00pt -1.00pt 0.00pt" alt=""></span></p>
+<div class="vsp" style="height:7.09pt"></div>
+<div class="tcb jus"><p data-only="1">Os custos são proporcionais à distância no mapa. A tabela resume todos os dados do problema: custos, capacidades e demandas.</p>
+<p data-only="2" class="semtb"><span class="l1">Custo do programa do mapa (entre colchetes, em t): \(100 \cdot 3 + 150 \cdot 8 + 50 \cdot 7 \mskip4mu +\)</span>\(80 \cdot 2 + 200 \cdot 6 = \textsf{R\$ } 3210\). <b>Será o melhor?</b></p></div>
+<span class="anim dieta-host" data-anim="suave" data-state="1,2"></span>
+</div>
+</section>
+
+<section class="frame t only-title f18" data-section="Exemplos">
+<header class="ft"><h2>Exemplo II: um problema de dieta</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim dieta" data-anim="dieta" data-from="vazio" data-state="d1"><img class="ig" src="img/tikz/dieta-1.svg" style="width:360.46pt;height:115.21pt;margin:0.00pt 0.00pt -1.00pt 0.00pt" alt=""></span></p></div>
+<div class="vsp" style="height:11.34pt"></div>
+<div class="tcb jus"><p>Uma nutricionista está montando uma dieta para um cliente.</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f19" data-section="Exemplos">
+<header class="ft"><h2>Exemplo II: um problema de dieta</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim dieta" data-anim="dieta" data-from="d1" data-state="d2"><img class="ig" src="img/tikz/dieta-2.svg" style="width:360.46pt;height:115.21pt;margin:0.00pt 0.00pt -1.00pt 0.00pt" alt=""></span></p></div>
+<div class="vsp" style="height:11.34pt"></div>
+<div class="tcb jus"><p>Cada alimento do cardápio fornece uma quantidade de proteína e de gordura (em unidades de nutriente) por kg ingerido.</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f20" data-section="Exemplos">
+<header class="ft"><h2>Exemplo II: um problema de dieta</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim dieta" data-anim="dieta" data-from="d2" data-state="d3"><img class="ig" src="img/tikz/dieta-3.svg" style="width:360.46pt;height:115.21pt;margin:0.00pt 0.00pt -1.00pt 0.00pt" alt=""></span></p></div>
+<div class="vsp" style="height:11.34pt"></div>
+<div class="tcb jus"><p>E tem um <span class="c-brickred">custo por kg</span> comprado.</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f21" data-section="Exemplos">
+<header class="ft"><h2>Exemplo II: um problema de dieta</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim dieta" data-anim="dieta" data-from="d3" data-state="d4"><img class="ig" src="img/tikz/dieta-4.svg" style="width:360.46pt;height:115.21pt;margin:0.00pt 0.00pt -1.00pt 0.00pt" alt=""></span></p></div>
+<div class="vsp" style="height:11.34pt"></div>
+<div class="tcb jus"><p>Para que seja equilibrada, a dieta deve ter <span class="c-brickred">quantidades mínimas</span> de proteína e de gordura (60 e 30 unidades).</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f22" data-section="Exemplos">
+<header class="ft"><h2>Exemplo II: um problema de dieta</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><img class="ig" src="img/tikz/dieta-4.svg" style="width:360.46pt;height:115.21pt;margin:0.00pt 0.00pt -1.00pt 0.00pt" alt=""></p></div>
+<div class="vsp" style="height:11.34pt"></div>
+<div class="tcb jus"><p>Novamente, existe um problema de <b>programação matemática</b> aqui? Qual é a <b>decisão</b>? Qual é o <b>objetivo</b>?</p></div>
+</div>
+</section>
+
+<section class="frame t only-title f23" data-section="Exemplos">
+<header class="ft"><h2>Exemplo II: um problema de dieta</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:2.83pt"></div>
+<div class="ctrgrp"><p class="imgs"><img class="ig" src="img/tikz/dieta-4.svg" style="width:360.46pt;height:115.21pt;margin:0.00pt 0.00pt -1.00pt 0.00pt" alt=""></p></div>
+<div class="vsp" style="height:11.34pt"></div>
+<div class="tcb jus"><p>Sabendo que, para ser atrativa, a dieta deve ter o <b>custo mínimo</b>, qual é a dieta ideal que a nutricionista deve passar para o cliente?</p></div>
+</div>
+</section>
+
+<section class="frame only-title f24" data-section="Exemplos">
+<header class="ft"><h2>Exemplo II: análise</h2></header>
+<div class="fc">
+<p class="imgs"><span class="pilha"><img data-on="1" class="ig" src="img/tikz/tab2-1.svg" style="width:340.14pt;height:170.29pt" alt=""><img data-on="2" class="ig" src="img/tikz/tab2-2.svg" style="width:340.14pt;height:170.29pt" alt=""><img data-on="3" class="ig" src="img/tikz/tab2-3.svg" style="width:340.14pt;height:170.29pt" alt=""><img data-on="4" class="ig" src="img/tikz/tab2-4.svg" style="width:340.14pt;height:170.29pt" alt=""><img data-on="5" class="ig" src="img/tikz/tab2-5.svg" style="width:340.14pt;height:170.29pt" alt=""><img data-on="6" class="ig" src="img/tikz/tab2-6.svg" style="width:340.14pt;height:170.29pt" alt=""></span></p>
+<span class="anim dieta-host" data-anim="suave" data-state="1,2,3,4,5,6"></span>
+</div>
+</section>
+
+<section class="frame sec notitle f25" data-section="História, influências &amp; influenciados">
+<div class="fc"><div class="sec-title">História, influências &amp; influenciados</div></div>
+</section>
+
+<section class="frame only-title f26" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história</h2></header>
+<div class="fc jus">
+<div class="figure"><div class="cline"><img class="ig" src="img/ww2_1.png" style="width:248.02pt;height:190.23pt" alt=""></div></div>
+</div>
+</section>
+
+<section class="frame only-title f27" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história</h2></header>
+<div class="fc">
+<div class="block"><div class="block-title">Um nascimento trágico</div><div class="block-body jus"><p>Como muitos outros desenvolvimentos científicos e invenções, o nascimento da programação linear como a conhecemos hoje <span class="c-myblue"><b>foi impulsionado pela guerra</b></span>. Mais especificamente, pela Segunda Guerra Mundial. As forças armadas norte-americanas usavam <i>planejamentos</i> para atingir seus objetivos de guerra. <sup class="fnm mp">a</sup></p><div class="mpfn"><div class="fn"><span class="fn-mark">a</span>Nas forças armadas norte-americanas, esse planejamento era chamado de <b><i>programa</i></b>.</div></div></div></div>
+</div>
+</section>
+
+<section class="frame only-title f28" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Outros filhos da guerra</h2></header>
+<div class="fc">
+<div class="columns cT"><div class="column rag" style="width:193.78pt"><div class="center"><p class="imgs"><img class="ig" src="img/micro.jpg" style="width:192.00pt;height:192.00pt" alt=""></p></div></div>
+<div class="column rag" style="width:193.78pt"><div class="block"><div class="block-title">Micro-ondas</div><div class="block-body jus"><p>No fim da Segunda Guerra Mundial, em 1945, o engenheiro americano Percy Spencer trabalhava com a tecnologia de radares, mais precisamente na construção de peças capazes de gerar ondas eletromagnéticas (magnétrons). Durante as muitas horas dedicadas ao serviço, Spencer percebeu que uma barra de chocolate em seu bolso havia derretido: era o começo do forno de micro-ondas.</p></div></div></div></div>
+</div>
+</section>
+
+<section class="frame only-title f29" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Outros filhos da guerra</h2></header>
+<div class="fc">
+<div class="columns cT"><div class="column rag" style="width:161.48pt"><div class="center"><p class="imgs"><img class="ig" src="img/fanta.jpeg" style="width:150.00pt;height:123.00pt" alt=""></p></div></div>
+<div class="column rag" style="width:226.07pt"><div class="block"><div class="block-title">Fanta</div><div class="block-body jus"><p>Com a guerra, a Alemanha ficou sem o xarope da famosa Coca-Cola, e a filial alemã da empresa precisou criar um substituto. O nome veio da palavra alemã <b class="nohyph">Fantasie</b> (imaginação), reduzida a <b>Fanta</b>. Inicialmente era feita com sobras da indústria alimentícia (soro de leite, bagaço de maçã) e não era de laranja.</p></div></div></div></div>
+</div>
+</section>
+
+<section class="frame t only-title f30" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história</h2></header>
+<div class="fc jus">
+<div class="center"><p class="imgs"><img class="ig" src="img/WW2_1.svg" style="width:244.20pt;height:152.20pt" alt=""></p></div>
+<p>Imagine o poder que um programa (planejamento) feito com PL teria na guerra!</p>
+</div>
+</section>
+
+<section class="frame t only-title f31" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história</h2></header>
+<div class="fc jus">
+<div class="center"><p class="imgs"><span class="anim ww2" data-anim="ww2" data-from="WW2_1" data-state="WW2_2"><img class="ig" src="img/WW2_2.svg" style="width:244.20pt;height:152.20pt" alt=""></span></p></div>
+<p>Mapeando todo o maquinário disponível.</p>
+</div>
+</section>
+
+<section class="frame t only-title f32" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história</h2></header>
+<div class="fc jus">
+<div class="center"><p class="imgs"><span class="anim ww2" data-anim="ww2" data-from="WW2_2" data-state="WW2_3"><img class="ig" src="img/WW2_3.svg" style="width:244.20pt;height:152.20pt" alt=""></span></p></div>
+<p>Junto a todo o capital humano, com suas restrições e capacidades.</p>
+</div>
+</section>
+
+<section class="frame t only-title f33" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história</h2></header>
+<div class="fc jus">
+<div class="center"><p class="imgs"><span class="anim ww2" data-anim="ww2" data-from="WW2_3" data-state="WW2_4"><img class="ig" src="img/WW2_4.svg" style="width:244.20pt;height:152.20pt" alt=""></span></p></div>
+<p>Bem como os recursos naturais disponíveis (ferro, madeira, água etc.).</p>
+</div>
+</section>
+
+<section class="frame t only-title f34" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história</h2></header>
+<div class="fc jus">
+<div class="center"><p class="imgs"><span class="anim ww2" data-anim="ww2" data-from="WW2_4" data-state="mapa"><img class="ig" src="img/WW2_5.svg" style="width:244.20pt;height:152.20pt" alt=""></span></p></div>
+<p>Isolando todos os termos em um programa matemático.</p>
+</div>
+</section>
+
+<section class="frame t only-title f35" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história</h2></header>
+<div class="fc jus">
+<div class="center"><p class="imgs"><span class="anim ww2" data-anim="ww2" data-from="mapa" data-state="rel"><img class="ig" src="img/WW2_6.svg" style="width:244.20pt;height:152.20pt" alt=""></span></p></div>
+<p>E encontrando as relações entre eles, de forma a otimizar um programa para a melhor utilização de todos os recursos, com o objetivo de <b>eliminar o inimigo</b>.</p>
+</div>
+</section>
+
+<section class="frame only-title f36" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: o criador</h2></header>
+<div class="fc jus">
+<div class="center"><p class="imgs"><img class="ig" src="img/dantzig.png" style="width:319.10pt;height:184.74pt" alt=""></p></div>
+</div>
+</section>
+
+<section class="frame only-title f37" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que <b>Dantzig</b> era capaz?</h2></header>
+<div class="fc jus">
+<div class="center"><p class="imgs" data-only="1"><img class="ig" src="img/good_will_hunting1.svg" style="width:310.00pt;height:163.00pt" alt=""></p>
+<p class="imgs" data-only="2"><span class="anim rv" data-anim="revela" data-rv="gwh" data-state="a,b"><img class="ig" src="img/good_will_hunting2.svg" style="width:310.00pt;height:163.93pt" alt=""></span></p></div>
+<div class="vsp" style="height:-5.67pt"></div>
+<div class="ctrgrp"><p class="sz-footnotesize">Cena do filme <i>Gênio Indomável</i> (1997), que lembra a história a seguir.</p></div>
+</div>
+</section>
+
+<section class="frame only-title f38" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que <b>Dantzig</b> era capaz?</h2></header>
+<div class="fc jus">
+<ul class="itemz jus">
+<li data-on="1-">Em 1939, Dantzig era aluno de pós-graduação (doutorado) em Berkeley.</li>
+<li data-on="2-">Seu professor, Jerzy Neyman, escreveu no quadro 2 problemas em aberto da estatística, como exemplos.</li>
+<li data-on="3-">Dantzig chega atrasado à aula e copia os problemas, imaginando que fossem dever de casa.</li>
+<li data-on="4-">Alguns dias depois, entrega os problemas resolvidos ao professor. As soluções viraram a sua tese de doutorado.</li>
+</ul>
+</div>
+</section>
+
+<section class="frame t only-title f39" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<div class="vsp" style="height:5.67pt"></div>
+<div class="columns cT otw"><div class="column rag" style="width:189.74pt"><ul class="itemz jus">
+<li data-on="1-">Imagine o problema de alocar 70 soldados a 70 atividades.</li>
+<li data-on="2-">Cada atividade deve ser desempenhada por exatamente um soldado, e cada soldado faz exatamente uma atividade.</li>
+<li data-on="3-">Cada soldado tem uma aptidão para cada atividade, e o objetivo é <b>maximizar a soma das aptidões</b>.</li>
+</ul></div>
+<div class="column rag" style="width:201.85pt"><p class="imgs"><span class="anim desig" data-anim="desig" data-from="g0" data-state="g1,g2"><img class="ig" src="img/tikz/desig-2.svg" style="width:187.09pt;height:164.41pt" alt=""></span></p>
+</div></div>
+</div>
+</section>
+
+<section class="frame t only-title f40" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<div class="vsp" style="height:5.67pt"></div>
+<div class="columns cT otw"><div class="column jus" style="width:189.74pt"><p>Um exemplo pequeno, com 4 soldados e 4 atividades.</p>
+<div class="vsp" style="height:5.98pt"></div>
+<p>Na tabela, a aptidão de cada soldado (linha) para cada atividade (coluna).</p></div>
+<div class="column rag" style="width:201.85pt"><p class="imgs"><span class="anim desig" data-anim="desig" data-from="g2" data-state="g3"><img class="ig" src="img/tikz/desig-3.svg" style="width:187.09pt;height:164.41pt" alt=""></span></p></div></div>
+</div>
+</section>
+
+<section class="frame t only-title f41" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<div class="vsp" style="height:5.67pt"></div>
+<div class="columns cT otw"><div class="column jus" style="width:189.74pt"><p>Um plano: cada soldado em uma atividade, ou seja, uma célula marcada em cada linha e em cada coluna.</p></div>
+<div class="column rag" style="width:201.85pt"><p class="imgs"><span class="anim desig" data-anim="desig" data-from="g3" data-state="g4"><img class="ig" src="img/tikz/desig-4.svg" style="width:187.09pt;height:164.41pt" alt=""></span></p></div></div>
+</div>
+</section>
+
+<section class="frame t only-title f42" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<div class="vsp" style="height:5.67pt"></div>
+<div class="columns cT otw"><div class="column jus" style="width:189.74pt"><p>Soma das aptidões desse plano:</p>
+<div class="eq">\[2 + 4 + 3 + 3 = 12.\]</div>
+<p>Será o melhor?</p>
+<div class="vsp" style="height:5.98pt"></div>
+<p>Com 4 soldados, existem \(4! = 24\) planos possíveis. E com 70 soldados?</p></div>
+<div class="column rag" style="width:201.85pt"><p class="imgs"><span class="anim desig" data-anim="desig" data-state="g4" data-troca><img class="ig" src="img/tikz/desig-4.svg" style="width:187.09pt;height:164.41pt" alt=""></span></p></div></div>
+</div>
+</section>
+
+<section class="frame only-title f43" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: o problema como uma rede</h2></header>
+<div class="fc">
+<p class="imgs"><img class="ig" src="img/tikz/desig-rede.svg" style="width:263.99pt;height:142.01pt" alt=""></p>
+<div class="vsp" style="height:5.98pt"></div>
+<p>Cada linha é uma designação possível; em destaque, o plano com a soma \(2 + 4 + 3 + 3 = 12\).</p>
+</div>
+</section>
+
+<section class="frame only-title f44" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li data-on="1-">Existem \(70!\) (cerca de \(1.2 \times 10^{100}\)) maneiras de alocar os soldados às atividades. Uma abordagem é gerar todas elas e comparar seus resultados.</li>
+<li data-on="2-">Escrito por extenso, \(70!\) tem 101 algarismos:</li>
+</ul>
+<div data-on="2-" class="center"><div class="szb sz-small"><div class="tab" style="grid-template-columns:repeat(1,auto)">
+<div class="td c" style="padding-left:5.98pt;padding-right:5.98pt">11 978 571 669 969 891 796 072 783 721 689 098</div>
+<div class="td c" style="padding-left:5.98pt;padding-right:5.98pt">736 458 938 142 546 425 857 555 362 864 628</div>
+<div class="td c" style="padding-left:5.98pt;padding-right:5.98pt">009 582 789 845 319 680 000 000 000 000 000</div>
+</div></div></div>
+</div>
+</section>
+
+<section class="frame only-title f45" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<div class="columns cT otw"><div class="column jus" style="width:189.74pt"><ul class="itemz jus">
+<li>E se tivéssemos um computador capaz de realizar <b>um milhão</b> de cálculos por <b>segundo</b> desde o big bang, conseguiríamos verificar todas as possibilidades?
+<ul class="itemz rag">
+<li data-on="2-"><span class="c-brickred">NÃO!</span></li>
+</ul></li>
+</ul>
+<p><span data-on="2-"><span class="sz sz-small">Em 13.8 bilhões de anos, seriam \(4.4 \times 10^{23}\) alocações. Para ver todas, seriam necessárias \(2.8 \times 10^{76}\) vezes a idade do universo.</span></span></p></div>
+<div class="column rag" style="width:201.85pt"><p class="imgs"><span class="pilha"><span class="anim fbc-host" data-anim="fbcena" data-caso="1" data-from="0" data-state="1,2"></span><img data-on="1" class="ig" src="img/tikz/fb-cena-1-1.svg" style="width:199.25pt;height:174.34pt" alt=""><img data-on="2" class="ig" src="img/tikz/fb-cena-1-2.svg" style="width:199.25pt;height:174.34pt" alt=""></span></p></div></div>
+</div>
+</section>
+
+<section class="frame only-title f46" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<div class="columns cT otw"><div class="column jus" style="width:189.74pt"><ul class="itemz jus">
+<li>E se o computador fizesse <b>um bilhão</b> de alocações completas por <b>segundo</b>?
+<ul class="itemz rag">
+<li data-on="2-"><span class="c-brickred">Ainda não...</span></li>
+</ul></li>
+</ul>
+<p><span data-on="2-"><span class="sz sz-small">Seriam \(4.4 \times 10^{26}\) alocações. Ainda seriam necessárias \(2.8 \times 10^{73}\) vezes a idade do universo.</span></span></p></div>
+<div class="column rag" style="width:201.85pt"><p class="imgs"><span class="pilha"><span class="anim fbc-host" data-anim="fbcena" data-caso="2" data-from="0" data-state="1,2"></span><img data-on="1" class="ig" src="img/tikz/fb-cena-2-1.svg" style="width:199.25pt;height:174.34pt" alt=""><img data-on="2" class="ig" src="img/tikz/fb-cena-2-2.svg" style="width:199.25pt;height:174.34pt" alt=""></span></p></div></div>
+</div>
+</section>
+
+<section class="frame only-title f47" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<div class="columns cT otw"><div class="column jus" style="width:189.74pt"><ul class="itemz jus">
+<li>E se a <b>superfície da Terra</b> estivesse coberta desses computadores, trabalhando em paralelo desde o big bang?
+<ul class="itemz rag">
+<li data-on="2-"><span class="c-brickred">...não</span></li>
+</ul></li>
+</ul>
+<p><span class="sz sz-footnotesize sz-grp"><span class="c-gray"> Computadores de 0.1&nbsp;mm de lado (um grão de areia fina): \(5.1 \times 10^{22}\) na superfície.</span></span></p>
+<div class="vsp" style="height:6pt"></div><p><span data-on="2-"><span class="sz sz-small">Seriam \(2.2 \times 10^{49}\) alocações. Seriam necessárias \(5.4 \times 10^{50}\) vezes a idade do universo.</span></span></p></div>
+<div class="column rag" style="width:201.85pt"><p class="imgs"><span class="pilha"><span class="anim fbc-host" data-anim="fbcena" data-caso="3" data-from="0" data-state="1,2"></span><img data-on="1" class="ig" src="img/tikz/fb-cena-3-1.svg" style="width:199.25pt;height:174.34pt" alt=""><img data-on="2" class="ig" src="img/tikz/fb-cena-3-2.svg" style="width:199.25pt;height:174.34pt" alt=""></span></p></div></div>
+</div>
+</section>
+
+<section class="frame only-title f48" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc">
+<div class="columns cT otw"><div class="column jus" style="width:189.74pt"><ul class="itemz jus">
+<li class="semtb"><span class="l1">E se existissem \(10^{40}\) Terras cheias</span><span class="l1">desses computadores, funcionando</span>desde o big bang?
+<ul class="itemz rag">
+<li data-on="2-"><span class="c-brickred">Talvez!</span></li>
+</ul></li>
+</ul>
+<p><span class="sz sz-footnotesize sz-grp"><span class="c-gray"> Computadores de 0.1&nbsp;mm de lado: \(1.1 \times 10^{33}\) dentro de cada Terra.</span></span></p>
+<div class="vsp" style="height:6pt"></div><p><span data-on="2-"><span class="sz sz-small">Seriam \(4.7 \times 10^{99}\) alocações, cerca de 39% de \(70!\). Com \(2.5\) vezes a idade do universo, todas.</span></span></p></div>
+<div class="column rag" style="width:201.85pt"><p class="imgs"><span class="pilha"><span class="anim fbc-host" data-anim="fbcena" data-caso="4" data-from="0" data-state="1,2"></span><img data-on="1" class="ig" src="img/tikz/fb-cena-4-1.svg" style="width:199.25pt;height:174.34pt" alt=""><img data-on="2" class="ig" src="img/tikz/fb-cena-4-2.svg" style="width:199.25pt;height:174.34pt" alt=""></span></p></div></div>
+</div>
+</section>
+
+<section class="frame only-title f49" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: do que o <b>problema</b> era capaz?</h2></header>
+<div class="fc jus">
+<div class="vsp" style="height:5.67pt"></div>
+<div class="center"><p class="imgs"><span class="anim fbc-host" data-anim="fbregua" data-from="0" data-state="1"></span><img class="ig" src="img/tikz/fb-regua.svg" style="width:388.54pt;height:91.66pt" alt=""></p></div>
+<p>Na régua, cada marca multiplica por \(10^{10}\). Os três primeiros cenários parecem estar no meio do caminho, mas de \(10^{49}\) até \(70! \approx 10^{100}\) ainda falta multiplicar por \(10^{51}\). A força bruta não resolve: é preciso um <b>método</b>.</p>
+</div>
+</section>
+
+<section class="frame only-title f50" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Um pouco de história: o confronto</h2></header>
+<div class="fc">
+<div class="confronto">
+<span data-only="1" class="igc cf-foto" style="left:2.56pt;top:14.83pt;width:127.99pt;height:105.00pt"><img class="ig" src="img/dantzig_vs_assigment_1.png" style="width:389.44pt;height:206.00pt;margin:-36.75pt 0 0 -25.75pt" alt=""></span>
+<span data-only="2" class="igc cf-foto" style="left:2.56pt;top:14.83pt;width:127.99pt;height:105.00pt"><img class="ig" src="img/dantzig_vs_assigment_2.png" style="width:389.44pt;height:206.00pt;margin:-36.75pt 0 0 -25.75pt" alt=""></span>
+<p class="cf-nome semtb" style="left:28.07pt;top:130.92pt">George B. Dantzig</p>
+<p class="cf-txt c-myblue semtb" data-on="2" style="left:-0.01pt;top:142.59pt"><span>Dantzig virou um especialista</span><span>em criar planejamentos usando</span><span>uma calculadora, porém sem oti-</span><span>mização<span class="dots">...</span></span></p>
+<div class="cf-vs c-brickred" style="left:153.59pt;top:91.73pt">VS</div>
+<p class="imgs cf-desig" style="left:215.29pt;top:20.16pt"><img class="ig" src="img/tikz/desig-4.svg" style="width:187.09pt;height:164.41pt" alt=""></p>
+</div>
+<span class="anim dieta-host" data-anim="confronto" data-from="x" data-state="a,b"></span>
+</div>
+</section>
+
+<section class="frame only-title f51" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>Voltando à história</h2></header>
+<div class="fc jus">
+<p>Em 1946, depois da guerra, já doutor e em busca de uma posição acadêmica, Dantzig prefere aceitar o <b>desafio de seus colegas</b> do Pentágono: mecanizar o processo de planejamento, isto é, criar um método <b><span class="c-myblue">automático</span></b> para resolver o problema genérico de alocação de recursos.</p>
+<div class="vsp" style="height:8.50pt"></div>
+<div class="ctrgrp"><p class="imgs"><span class="anim rv" data-anim="revela" data-rv="cartao" data-from="vazio" data-state="p"><img class="ig" src="img/tikz/cartao.svg" style="width:265.90pt;height:117.40pt" alt=""></span></p></div>
+<div class="vsp" style="height:4.25pt"></div>
+<div class="ctrgrp"><p class="sz-small">Um cartão perfurado de 80 colunas, com o objetivo do problema da dieta.</p></div>
+</div>
+</section>
+
+<section class="frame only-title f52" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>O método Simplex</h2></header>
+<div class="fc">
+<div class="block"><div class="block-title">A salvação</div><div class="block-body jus"><p class="semtb"><span class="l1" style="word-spacing:-0.75pt">Finalmente, sem as pressões da guerra, em 1947 Dantzig cria um método sistemático para</span> <b>resolver</b> problemas modelados pela programação linear, o método <b>Simplex</b><sup class="fnm mp">a</sup>.</p><div class="mpfn"><div class="fn"><span class="fn-mark">a</span>Um <i>simplex</i> é a figura mais simples de cada dimensão (segmento, triângulo, tetraedro<span class="dots">...</span>), como o da figura. Nome sugerido por T. Motzkin.</div></div></div></div>
+<div class="center"><p class="imgs"><img class="ig" src="img/simplex3d.png" style="width:110.00pt;height:110.00pt" alt=""></p></div>
+</div>
+</section>
+
+<section class="frame only-title f53" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>O método Simplex: o primeiro grande teste</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li>No fim de 1947, o Simplex teve o seu primeiro grande teste: um <b>problema da dieta</b>, o do economista George Stigler (Prêmio Nobel de 1982), com 9 restrições (nutrientes) e 77 variáveis (alimentos).</li>
+<li>Ainda sem computadores, Jack Laderman, do <i>National Bureau of Standards</i>, e uma equipe de nove pessoas resolveram o modelo com <b>calculadoras de mesa</b>: cerca de <b>120 dias de trabalho</b>.</li>
+<li>O custo ótimo foi de US$&nbsp;39.69 por ano (preços de 1939). Stigler, por tentativa e erro, tinha chegado a US$&nbsp;39.93.</li>
+<li>Hoje, um computador comum resolve esse modelo em uma fração de segundo.</li>
+</ul>
+</div>
+</section>
+
+<section class="frame only-title f54" data-section="História, influências &amp; influenciados">
+<header class="ft"><h2>E depois?</h2></header>
+<div class="fc">
+<div class="block"><div class="block-title">Consolidação na indústria</div><div class="block-body jus"><p>Após a sua consolidação no pós-guerra, a programação linear rapidamente se infiltrou na indústria, devido à alta aplicabilidade de seus métodos nesse contexto.</p></div></div>
+<p>Alguns setores e problemas em que a PL foi usada desde o início:</p>
+<ol class="enum rag">
+<li data-on="1-">Planejamento da produção.</li>
+<li data-on="2-">Indústria do petróleo.</li>
+<li data-on="3-">Indústria alimentícia.</li>
+<li data-on="4-">Indústria metalúrgica.</li>
+<li data-on="5-">Roteamento de mensagens em redes de telecomunicação.</li>
+<li data-on="6-">Roteirização de aeronaves e navios.</li>
+</ol>
+<span class="anim dieta-host" data-anim="suave" data-state="1,2,3,4,5,6"></span>
+</div>
+</section>
+
+<section class="frame sec notitle f55" data-section="Modelando um problema">
+<div class="fc"><div class="sec-title">Modelando um problema</div></div>
+</section>
+
+<section class="frame t only-title f56" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<p>Vamos considerar o problema da dieta.</p>
+<ul class="itemz jus">
+<li>O primeiro passo para criarmos um modelo de programação linear é a definição do que queremos descobrir, ou seja, quais são as nossas <b>variáveis</b>.</li>
+</ul>
+</div>
+<span class="anim dieta" data-anim="dieta" data-tab="baixo" data-state="d4" style="position:absolute;left:94.71pt;top:144.48pt;width:274.08pt;height:86.13pt"><img class="ig dietab" src="img/tikz/dietab-4.svg" style="width:274.08pt;height:86.13pt" alt=""></span>
+</section>
+
+<section class="frame only-title f57" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li>Neste problema temos 4 alimentos disponíveis e devemos decidir <b>quanto comprar</b> de cada um. Assim, podemos criar 4 variáveis para representar essas quantidades:</li>
+</ul>
+<div class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}
+		x_1 : \textsf{Qtde. (kg) comprada de banana} &amp; \\
+		x_2 : \textsf{Qtde. (kg) comprada de frango} &amp; \\
+		x_3 : \textsf{Qtde. (kg) comprada de arroz} &amp; \\
+		x_4 : \textsf{Qtde. (kg) comprada de bolo} &amp;
+		\end{array}\kern-0.5em}\right.\]</div>
+</div>
+</section>
+
+<section class="frame t only-title f58" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li>Com a definição das variáveis, montamos as sentenças matemáticas que representam as <b>restrições</b> e o <b>objetivo</b>.</li>
+</ul>
+</div>
+<span class="anim dieta" data-anim="dieta" data-tab="baixo" data-from="d4" data-state="d5" style="position:absolute;left:94.71pt;top:144.48pt;width:274.08pt;height:86.13pt"><img class="ig dietab" src="img/tikz/dietab-5.svg" style="width:274.08pt;height:86.13pt" alt=""></span>
+</section>
+
+<section class="frame only-title f59" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li>Podemos entender melhor as restrições e o objetivo atribuindo valores às variáveis (lembrando que precisamos relacionar as variáveis com as restrições de proteína e de gordura).</li>
+<li>Por exemplo, se comprarmos 1&nbsp;kg de banana e nada mais, temos a seguinte solução (um programa):
+<div class="eq">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}
+				x_1 = 1 &amp; \\
+				x_2 = 0 &amp; \\
+				x_3 = 0 &amp; \\
+				x_4 = 0 &amp;
+			\end{array}\kern-0.5em}\right.\]</div></li>
+<li>Com essa solução, quanto teremos de proteína e de gordura na dieta?</li>
+</ul>
+<span class="anim dieta-host" data-anim="dietasol" data-from="z" data-state="s"></span>
+</div>
+</section>
+
+<section class="frame only-title f60" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<div class="tcb jus"><div class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}
+				\textsf{Proteína} =  7\cdot(1) + 0 + 0 + 0 = 7&amp; \\
+				\textsf{Gordura}  =  2\cdot(1) + 0 + 0 + 0 = 2&amp;
+			\end{array}\kern-0.5em}\right.\]</div></div>
+<ul class="itemz jus">
+<li data-on="2-">E se comprássemos 1&nbsp;kg de banana e 0.5&nbsp;kg de arroz?</li>
+</ul>
+<div class="vsp" style="height:22.68pt"></div>
+<div data-on="3-" class="tcb jus"><div class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}
+		\textsf{Proteína} =  7\cdot(1) + 0 + 2\cdot(0.5) + 0 = 8&amp; \\
+		\textsf{Gordura}  =  2\cdot(1) + 0 + 3\cdot(0.5) + 0 = 3.5&amp;
+	\end{array}\kern-0.5em}\right.\]</div></div>
+<span class="anim dieta-host" data-anim="dietaconta" data-from="z" data-state="a,a,b"></span>
+</div>
+</section>
+
+<section class="frame t only-title f61" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li data-on="1-">Como podemos definir a relação que descreve as quantidades de proteína e de gordura para quaisquer quantidades compradas dos alimentos (\(x_1, \dots, x_4\))?</li>
+</ul>
+<div data-on="2-" class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}
+			\textsf{Proteína} =  7 x_1 +  14 x_2 + 2 x_3 +    x_4 &amp; \\
+			\textsf{Gordura}  =  2 x_1 +  3 x_2 + 3 x_3  + 10 x_4 &amp;
+		\end{array}\kern-0.5em}\right.\]</div>
+</div>
+<span class="anim dieta" data-anim="dieta" data-tab="baixo" data-state="d5,d5r" data-fly="rel" style="position:absolute;left:94.71pt;top:144.48pt;width:274.08pt;height:86.13pt"><img class="ig dietab" src="img/tikz/dietab-5.svg" style="width:274.08pt;height:86.13pt" alt=""></span>
+</section>
+
+<section class="frame t only-title f62" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li data-on="1-">Agora que conseguimos descrever as quantidades de proteína e de gordura para qualquer decisão de compra, podemos impor as duas restrições de demanda mínima:</li>
+</ul>
+<div class="vsp" style="height:11.34pt"></div>
+<div data-on="2-" class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}
+					7 x_1 +  14 x_2 + 2 x_3 +  x_4  \geq 60  &amp; \\
+					2 x_1 +  3 x_2 + 3 x_3  + 10 x_4 \geq 30 &amp;
+				\end{array}\kern-0.5em}\right.\]</div>
+</div>
+<span class="anim dieta" data-anim="dieta" data-tab="baixo" data-state="d5,d5r" data-fly="res" style="position:absolute;left:94.71pt;top:144.48pt;width:274.08pt;height:86.13pt"><img class="ig dietab" src="img/tikz/dietab-5.svg" style="width:274.08pt;height:86.13pt" alt=""></span>
+</section>
+
+<section class="frame only-title f63" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li data-on="1-">Com essas duas inequações, identificamos os programas (soluções) <b>factíveis</b>, isto é, que obedecem às restrições. Porém ainda <span class="c-myblue">não sabemos qual de duas soluções factíveis é a melhor</span>. Ou seja, falta criarmos o nosso <b>objetivo</b>.</li>
+</ul>
+</div>
+</section>
+
+<section class="frame t only-title f64" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc">
+<ul class="itemz jus">
+<li data-on="1-">Neste caso, a diferença entre duas soluções factíveis (que atendem às restrições) se dará pelo <span class="c-brickred">custo</span> de cada uma, ou seja, uma solução com menor custo <b>será melhor</b> do que uma com maior custo.</li>
+<li data-on="2-">Dessa forma, precisamos encontrar uma maneira de mensurar o custo de uma solução para quaisquer valores de \(x_i\).</li>
+</ul>
+<div data-on="3-" class="eq par">\[Z(x_1,x_2,x_3,x_4) = 5.5 x_1 + 24 x_2 + 11 x_3 +  25 x_4\]</div>
+</div>
+<span class="anim dieta" data-anim="dieta" data-tab="baixo" data-state="d5,d5,d5r" data-fly="obj" style="position:absolute;left:94.71pt;top:144.48pt;width:274.08pt;height:86.13pt"><img class="ig dietab" src="img/tikz/dietab-5.svg" style="width:274.08pt;height:86.13pt" alt=""></span>
+</section>
+
+<section class="frame only-title f65" data-section="Modelando um problema">
+<header class="ft"><h2>Modelando o problema da dieta</h2></header>
+<div class="fc jus">
+<p>Finalmente, precisamos definir o sentido da otimização: queremos <b>maximizar</b> ou <b>minimizar</b> o objetivo? O modelo completo para o problema da dieta fica então:</p>
+<div data-on="2-" class="tcb jus"><p>\(\begin{alignedat}{3} &amp; \textsf{min } Z = {} &amp; 5.5 x_1 + 24 x_2 + 11 x_3 + 25 x_4&amp; \\ &amp; \textsf{Sujeito a} \quad&amp; 7 x_1 + 14 x_2 + 2 x_3 + x_4 &amp; \geq 60 \\ &amp;&amp; 2 x_1 + 3 x_2 + 3 x_3 + 10 x_4 &amp; \geq 30 \\ &amp;&amp; x_1, x_2, x_3, x_4 &amp; \geq 0 \end{alignedat}\)</p></div>
+<p><span data-on="3-"> <span class="sz sz-small">A solução ótima (que aprenderemos a calcular) é \(x_1 = 8.38\), \(x_4 = 1.32\) e \(x_2 = x_3 = 0\), com \(Z = 79.19\): mais de 8&nbsp;kg de banana! O modelo responde exatamente ao que foi perguntado; se a resposta não serve, faltam restrições (variedade, quantidade máxima de cada alimento<span class="dots">...</span>).</span></span></p>
+<span class="anim dieta-host" data-anim="dietamodelo" data-state="m0,m1,m1"></span>
+<span class="anim dc-host" data-anim="dietacalc" data-state="off"></span>
+</div>
+</section>
+
+<section class="frame only-title f66" data-section="Modelando um problema">
+<header class="ft"><h2>Por que <b>linear</b>?</h2></header>
+<div class="fc jus">
+<div class="block tc"><div class="block-title tc">Linearidade</div><div class="block-body jus"><p>O termo <b>linear</b> diz respeito às funções, equações e inequações usadas para modelar os problemas. Uma restrição linear é da forma \(a_1x_1 + a_2x_2 + \dots + a_nx_n \;(\leq, =, \geq)\; b\), em que \(a_j\) e \(b\) são constantes e \(x_j\) são as variáveis; a função objetivo é da forma \(c_1x_1 + \dots + c_nx_n\).</p></div></div>
+<div data-only="1" class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}\phantom{7 x_1 + 14 x_2 + 2 x_3 +  x_4  \geq 60} &amp; \phantom{\textsf{inequação {\color{#0061a5} linear}}} \\ \phantom{2 {\color{#b6321d}x_1^2} + 3 x_2 + 3 x_3  + 10 x_4 = 30} &amp; \phantom{\textsf{equação {\color{#b6321d} não linear}}} \\ \phantom{f(x_1,x_2) = x_1 + {\color{#b6321d}x_1x_2 }} &amp; \phantom{\textsf{função {\color{#b6321d} não linear}}} \\ \phantom{\sum_{i=1}^{5}x_i = 5} &amp; \phantom{\textsf{equação {\color{#0061a5} linear}}}\end{array}\kern-0.5em}\right.\]</div>
+<div data-only="2" class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}7 x_1 + 14 x_2 + 2 x_3 +  x_4  \geq 60 &amp; \textsf{inequação {\color{#0061a5} linear}} \\ \phantom{2 {\color{#b6321d}x_1^2} + 3 x_2 + 3 x_3  + 10 x_4 = 30} &amp; \phantom{\textsf{equação {\color{#b6321d} não linear}}} \\ \phantom{f(x_1,x_2) = x_1 + {\color{#b6321d}x_1x_2 }} &amp; \phantom{\textsf{função {\color{#b6321d} não linear}}} \\ \phantom{\sum_{i=1}^{5}x_i = 5} &amp; \phantom{\textsf{equação {\color{#0061a5} linear}}}\end{array}\kern-0.5em}\right.\]</div>
+<div data-only="3" class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}7 x_1 + 14 x_2 + 2 x_3 +  x_4  \geq 60 &amp; \textsf{inequação {\color{#0061a5} linear}} \\ 2 {\color{#b6321d}x_1^2} + 3 x_2 + 3 x_3  + 10 x_4 = 30 &amp; \textsf{equação {\color{#b6321d} não linear}} \\ \phantom{f(x_1,x_2) = x_1 + {\color{#b6321d}x_1x_2 }} &amp; \phantom{\textsf{função {\color{#b6321d} não linear}}} \\ \phantom{\sum_{i=1}^{5}x_i = 5} &amp; \phantom{\textsf{equação {\color{#0061a5} linear}}}\end{array}\kern-0.5em}\right.\]</div>
+<div data-only="4" class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}7 x_1 + 14 x_2 + 2 x_3 +  x_4  \geq 60 &amp; \textsf{inequação {\color{#0061a5} linear}} \\ 2 {\color{#b6321d}x_1^2} + 3 x_2 + 3 x_3  + 10 x_4 = 30 &amp; \textsf{equação {\color{#b6321d} não linear}} \\ f(x_1,x_2) = x_1 + {\color{#b6321d}x_1x_2 } &amp; \textsf{função {\color{#b6321d} não linear}} \\ \phantom{\sum_{i=1}^{5}x_i = 5} &amp; \phantom{\textsf{equação {\color{#0061a5} linear}}}\end{array}\kern-0.5em}\right.\]</div>
+<div data-only="5-" class="eq par">\[\left\{{\def\arraystretch{1.242}\kern-0.4em\begin{array}{ll}7 x_1 + 14 x_2 + 2 x_3 +  x_4  \geq 60 &amp; \textsf{inequação {\color{#0061a5} linear}} \\ 2 {\color{#b6321d}x_1^2} + 3 x_2 + 3 x_3  + 10 x_4 = 30 &amp; \textsf{equação {\color{#b6321d} não linear}} \\ f(x_1,x_2) = x_1 + {\color{#b6321d}x_1x_2 } &amp; \textsf{função {\color{#b6321d} não linear}} \\ \sum_{i=1}^{5}x_i = 5 &amp; \textsf{equação {\color{#0061a5} linear}}\end{array}\kern-0.5em}\right.\]</div>
+<span class="anim dieta-host" data-anim="linear" data-state="1,2,3,4,5"></span>
+</div>
+</section>
+
+<section class="frame t only-title f67" data-section="Modelando um problema">
+<header class="ft"><h2>As hipóteses da PL</h2></header>
+<div class="fc jus">
+<p>Ao usar um modelo linear, assumimos que:</p>
+<div class="tcb jus"><ol class="enum rag">
+<li data-on="2-"><b>Proporcionalidade</b>: a contribuição de cada variável é proporcional ao seu valor (2&nbsp;kg de banana dão \(2 \times 7 = 14\) unidades de proteína).</li>
+<li data-on="3-"><b>Aditividade</b>: o total é a soma das contribuições das variáveis (a proteína da dieta é a soma da proteína de cada alimento).</li>
+<li data-on="4-"><b>Divisibilidade</b>: as variáveis podem ter valores fracionários (0.5&nbsp;kg de arroz).</li>
+<li data-on="5-"><b>Certeza</b>: os coeficientes (nutrientes, preços, demandas) são conhecidos.</li>
+</ol></div>
+<span class="anim dieta-host" data-anim="suave" data-state="1,2,3,4,5"></span>
+</div>
+</section>
+
+<section class="frame sec notitle f68" data-section="Após a programação linear">
+<div class="fc"><div class="sec-title">Após a programação linear</div></div>
+</section>
+
+<section class="frame t only-title f69" data-section="Após a programação linear">
+<header class="ft"><h2>Após a programação linear</h2></header>
+<div class="fc">
+<p>Muitas áreas surgiram <b>depois</b> da programação linear, ou junto com ela. Algumas delas:</p>
+<div class="tcb jus"><ol class="enum jus">
+<li data-on="2-">Programação <b>não</b> linear.</li>
+<li data-on="3-">Programação inteira <span class="c-brickred">(no fim desta disciplina)</span>.</li>
+<li data-on="4-">Otimização em redes <span class="c-brickred">(PO-II)</span>.</li>
+<li data-on="5-">Programação dinâmica <span class="c-brickred">(PO-III)</span>.</li>
+</ol></div>
+<span class="anim dieta-host" data-anim="suave" data-state="1,2,3,4,5"></span>
+</div>
+</section>
+
+<section class="frame sec notitle f70" data-section="Minha relação com a otimização">
+<div class="fc"><div class="sec-title">Minha relação com a otimização</div></div>
+</section>
+
+<section class="frame only-title f71" data-section="Minha relação com a otimização">
+<header class="ft"><h2>Roteirização e carregamento: CEDRUS</h2></header>
+<div class="fc">
+<div class="columns"><div class="column rag" style="width:201.85pt"><div class="figure"><div class="cline"><img class="ig" src="img/roteirizacao.png" style="width:150.17pt;height:132.02pt" alt=""></div></div>
+<div class="cline">Roteirização de veículos</div></div>
+<div class="column rag" style="width:201.85pt"><div class="figure"><div class="cline"><img class="ig" src="img/carregamento.png" style="width:184.30pt;height:126.51pt" alt=""></div></div>
+<div class="cline">Carregamento de contêineres</div></div></div>
+</div>
+</section>
+
+<section class="frame sec notitle f72" data-section="O resumo da ópera">
+<div class="fc"><div class="sec-title">O resumo da ópera</div></div>
+</section>
+
+<section class="frame only-title f73" data-section="O resumo da ópera">
+<header class="ft"><h2>O resumo da ópera</h2></header>
+<div class="fc">
+<p>Teste seus conhecimentos. Você deve conseguir <b>responder às questões</b> abaixo após a apresentação:</p>
+<ol class="enum jus">
+<li>Qual foi o catalisador da programação linear?</li>
+<li>Qual é o maior expoente da área e qual é a sua maior contribuição?</li>
+<li>Por que o ramo da programação linear tem esse nome?</li>
+<li>Quais são os três elementos de um modelo de PL?</li>
+<li>Qual é a diferença entre <i>modelar</i> um problema e <i>resolver</i> o problema?</li>
+</ol>
+</div>
+</section>
+
+<section class="frame only-title f74" data-section="O resumo da ópera">
+<header class="ft"><h2>Extra: o HiGHS</h2></header>
+<div class="fc jus">
+<p class="semtb"><span class="l1">Existem diversos softwares, comerciais e gratuitos, que implementam os algoritmos que</span><span class="l1">resolvem problemas de programação linear. Um deles é o <span class="c-myblue">HiGHS</span> (<a href="https://highs.dev">highs.dev</a>): um <i>solver</i></span><span class="l1" style="word-spacing:-0.6pt">de código aberto, da Universidade de Edimburgo, para programação linear e inteira. É um</span>dos <i>solvers</i> gratuitos mais rápidos e é usado pelo SciPy (Python) e pelo JuMP (Julia).</p>
+<div class="columns cT otw"><div class="column rag" style="width:189.74pt"><div class="block"><div class="block-title">WebHIGHS: o HiGHS no navegador</div><div class="block-body jus"><p>No site da disciplina há o <a href="https://alexandrechecoli.github.io/apps/1-WebHighs/lp-solver.html"><span class="c-myblue">WebHIGHS</span></a>, um <i>solver</i> on-line que usa o HiGHS. Nada para instalar: escreva o modelo no formato LP, confira a solução ótima da dieta e resolva os dois exercícios do fim da aula.</p></div></div></div>
+<div class="column rag" style="width:197.81pt"><p class="imgs"><img class="ig" src="img/tikz/lp.svg" style="width:197.83pt;height:80.37pt" alt=""></p>
+<div class="vsp" style="height:-5.67pt"></div>
+<div class="ctrgrp"><p class="sz-scriptsize">(no formato LP, toda variável já é \(\geq 0\))</p></div></div></div>
+<div class="ctrgrp"><p class="sz-scriptsize"><a class="url" href="https://alexandrechecoli.github.io/apps/1-WebHighs/lp-solver.html">https://alexandrechecoli.github.io/apps/1-WebHighs/lp-solver.html</a></p></div>
+</div>
+</section>
+
+<section class="frame only-title f75" data-section="O resumo da ópera">
+<header class="ft"><h2>Extra: outra alternativa, o GUSEK</h2></header>
+<div class="fc jus">
+<p>Outra alternativa gratuita é o <span class="c-myblue">GLPK</span> (<a href="https://www.gnu.org/software/glpk/">GNU Linear Programming Kit</a>). O GLPK não tem interface gráfica: é usado pela linha de comando ou como biblioteca em linguagens de programação.</p>
+<div class="vsp" style="height:5.98pt"></div>
+<p>O <a href="http://gusek.sourceforge.net/gusek.html"><span class="c-myblue">GUSEK</span></a>, desenvolvido por <b>Luiz Bettoni</b> (UTFPR), é uma interface gráfica para o GLPK. Com ele podemos escrever modelos de PL em arquivos de texto (na linguagem MathProg) e encontrar a solução em um mesmo ambiente.</p>
+<div class="block"><div class="block-title">Usar o programa</div><div class="block-body rag"><p>Baixe o programa e resolva nele os mesmos problemas. Os modelos em MathProg do GUSEK também podem ser resolvidos no WebHIGHS.</p></div></div>
+<span class="anim dieta-host" data-anim="gusek" data-state="1"></span>
+</div>
+</section>
+
+<section class="frame sec notitle f76" data-section="Sobre o curso">
+<div class="fc"><div class="sec-title">Sobre o curso</div></div>
+</section>
+
+<section class="frame only-title f77" data-section="Sobre o curso">
+<header class="ft"><h2>Sobre o curso: aulas</h2></header>
+<div class="fc">
+<div class="block"><div class="block-title">Metodologia</div><div class="block-body jus"><p>Devido à natureza matemática dos conteúdos, a maioria das aulas será dada no <b>quadro</b>, salvo algumas exceções (como esta) ou para a apresentação de algum <b>software</b>.</p></div></div>
+<div class="block"><div class="block-title">Notas</div><div class="block-body jus"><p>As notas serão compostas pelos seguintes termos:</p>
+<ul class="itemz rag">
+<li>PROVA 1 (3.0 pts)</li>
+<li>PROVA 2 (3.0 pts)</li>
+<li>PROVA 3 (3.0 pts)</li>
+<li>LISTAS (1.0 pt): as listas de exercícios (e, talvez, um trabalho em sala).</li>
+</ul></div></div>
+</div>
+</section>
+
+<section class="frame only-title f78" data-section="Sobre o curso">
+<header class="ft"><h2>Sobre o curso: bibliografia</h2></header>
+<div class="fc jus">
+<p>O curso se baseia principalmente no livro do próprio Dantzig; outras 3 referências são usadas como apoio (das 4 referências, 2 são em português e 2 em inglês).</p>
+<div class="vsp" style="height:5.67pt"></div>
+<div class="ctrgrp"><p class="imgs"><img class="ig" src="img/tikz/tab4.svg" style="width:390.50pt;height:117.08pt" alt=""></p></div>
+<div class="center"><p class="imgs"><img class="ig" src="img/livros.png" style="width:124.95pt;height:43.86pt" alt=""></p></div>
+</div>
+</section>
+
+<section class="frame only-title f79" data-section="Sobre o curso">
+<header class="ft"><h2>Sobre o curso: contato, materiais e monitoria</h2></header>
+<div class="fc">
+<ol class="enum rag">
+<li><b>Contato 1:</b> e-mail: alexandrechecoli@ufpr.br</li>
+<li><b>Contato 2:</b> <i>Teams</i> (chat).</li>
+<li><b>Contato 3:</b> Reuniões presenciais.</li>
+<li><b>Materiais no site:</b> alexandrechecoli.github.io (aba programação linear).</li>
+<li><b>Monitoria:</b> Nome e horários do monitor ficarão disponíveis na página da disciplina.</li>
+</ol>
+</div>
+</section>
+
+<section class="frame sec notitle f80" data-section="Exercícios">
+<div class="fc"><div class="sec-title">Exercícios</div></div>
+</section>
+
+<section class="frame only-title f81" data-section="Exercícios">
+<header class="ft"><h2>Exercícios</h2></header>
+<div class="fc jus">
+<p>Encontre o modelo de PL para os problemas abaixo:</p>
+<ol class="enum rag">
+<li>Uma fábrica produz duas variedades de ração, A e B, que devem ser processadas em duas máquinas, M1 e M2. M1 tem uma disponibilidade mensal de 60&nbsp;h e M2, de 40&nbsp;h. Cada kg da ração A precisa de 2&nbsp;h de processamento em cada máquina; cada kg da ração B precisa de 3&nbsp;h em M1 e de 1&nbsp;h em M2. O lucro líquido por kg vendido é de R$ 60.00 para A e de R$ 70.00 para B. Quanto produzir de cada ração? (Assuma que quantidades fracionárias são permitidas e que toda a produção é vendida.)</li>
+</ol>
+</div>
+</section>
+
+<section class="frame only-title f82" data-section="Exercícios">
+<header class="ft"><h2>Exercícios</h2></header>
+<div class="fc jus">
+<ol class="enum rag">
+<li>Uma fábrica produz três produtos, P1, P2 e P3, que usam as mesmas duas matérias-primas, MP1 e MP2. Cada unidade de P1 usa 2&nbsp;kg de MP1 e 1&nbsp;kg de MP2; cada unidade de P2 usa 1&nbsp;kg de MP1 e 3&nbsp;kg de MP2; e cada unidade de P3 usa 1&nbsp;kg de MP1 e 2&nbsp;kg de MP2. Há 80&nbsp;kg de MP1 e 100&nbsp;kg de MP2 disponíveis por semana. Os lucros unitários são de R$ 30.00 (P1), R$ 40.00 (P2) e R$ 35.00 (P3). Quanto produzir de cada produto por semana? (Assuma que quantidades fracionárias são permitidas e que toda a produção é vendida.)</li>
+</ol>
+</div>
+</section>
+
+</main>
+<script src="lib/katex/katex.min.js"></script>
+<script src="lib/katex/contrib/auto-render.min.js"></script>
+<script src="lib/hyphen/hyphen.js"></script>
+<script src="lib/hyphen/pt.js"></script>
+<script src="js/texbreak.js"></script>
+<script src="js/anim/core.js"></script>
+<script src="js/anim/dados/forcabruta_cenas.js"></script>
+<script src="js/anim/dados/ww2mapa.js"></script>
+<script src="js/anim/dados/ww2.js"></script>
+<script src="js/anim/alocacao.js"></script>
+<script src="js/anim/dieta.js"></script>
+<script src="js/anim/distribuicao.js"></script>
+<script src="js/anim/forcabruta.js"></script>
+<script src="js/anim/gusek.js"></script>
+<script src="js/anim/linear.js"></script>
+<script src="js/anim/revela.js"></script>
+<script src="js/anim/suave.js"></script>
+<script src="js/anim/tabuleiro.js"></script>
+<script src="js/anim/tikzgeo.js"></script>
+<script src="js/anim/ww2.js"></script>
+<script src="js/slides.js"></script>
+</body>
+</html>

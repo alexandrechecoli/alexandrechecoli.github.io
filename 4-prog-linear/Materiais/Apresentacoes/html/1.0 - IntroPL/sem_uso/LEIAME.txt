@@ -1,0 +1,5 @@
+Arquivos do HTML da aula 1.0 que deixaram de ser usados na atualização de 2026-12-05 (o .tex passou a ter as figuras
+em TikZ: mapa da distribuição, tabela da dieta, designação, cartão perfurado). Guardados, não apagados.
+  img/  figuras antigas (USA*, dieta*, alocacao*, punch*), trocadas por img/tikz/*.svg
+  js/   versões anteriores dos componentes refeitos (alocacao.js, revela.js, dieta.js, distribuicao.js), sobre as figuras antigas
+  tabelas_aula10.py  copiava as tabelas tctabularx do PDF; as tabelas agora são booktabs compiladas como figuras
