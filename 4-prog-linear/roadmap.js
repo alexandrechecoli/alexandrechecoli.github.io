@@ -49,7 +49,7 @@
 
     '.rmp-topo{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;',
     'flex-wrap:wrap;margin-bottom:.55rem}',
-    '.rmp-ajuda{font-size:14px;color:var(--rmp-ink2);margin:0;max-width:56ch}',
+    '.rmp-ajuda{font-size:14px;color:var(--rmp-ink2);margin:0;max-width:56ch;text-align:justify;hyphens:auto}',
     '.rmp-contador{font-size:13px;color:var(--rmp-ink2);white-space:nowrap}',
     '.rmp-zerar{background:none;border:0;padding:0 0 0 .5rem;font:inherit;font-size:13px;',
     'color:var(--rmp-ink2);text-decoration:underline;cursor:pointer}',
@@ -93,7 +93,8 @@
     'margin:0 0 .3rem;font-weight:600}',
     '.rmp-p-titulo{font-size:20px;font-weight:600;margin:0 0 .5rem;color:var(--rmp-ink);',
     'letter-spacing:normal;text-align:left}',
-    '.rmp-texto{margin:0 0 1rem;max-width:58ch;font-size:16px;font-weight:400;color:#0a0a0a}',
+    '.rmp-texto{margin:0 0 1rem;max-width:58ch;font-size:16px;font-weight:400;color:#0a0a0a;',
+    'text-align:justify;hyphens:auto}',
     '.rmp-feito{background:none;border:1.5px solid var(--rmp-fundo);border-radius:20px;',
     'padding:.4rem 1.1rem;font:inherit;font-size:12px;font-weight:700;letter-spacing:.03em;',
     'color:var(--rmp-fundo);cursor:pointer}',
@@ -201,6 +202,8 @@
     var nodes = [];
 
     raiz.className = "rmp";
+    /* o idioma permite ao navegador hifenizar o texto justificado */
+    raiz.setAttribute("lang", "pt-BR");
     raiz.innerHTML = "";
 
     var topo = el("div", { "class": "rmp-topo" });

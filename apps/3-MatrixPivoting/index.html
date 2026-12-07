@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivoteamento</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // tema e tamanho antes do primeiro desenho (sem piscar)
+  (function () {
+    var tema = null, escala = null;
+    try { tema = localStorage.getItem('pivo.tema'); escala = localStorage.getItem('pivo.escala'); } catch (e) {}
+    if (!tema) tema = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'escuro' : 'claro';
+    document.documentElement.dataset.tema = tema;
+    if (escala) document.documentElement.style.setProperty('--escala', escala);
+  })();
+</script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <h1>Pivoteamento</h1>
+    <span class="sub">Operações elementares em sistemas lineares · PO I</span>
+  </div>
+  <div class="acoes">
+    <button id="btn-novo" class="botao" title="Digitar um sistema novo">Novo sistema</button>
+    <button id="btn-abrir" class="botao" title="Abrir sistemas de um arquivo .json (Ctrl O)">Abrir</button>
+    <button id="btn-salvar" class="botao" title="Salvar em arquivo .json (Ctrl S)">Salvar</button>
+    <button id="btn-link" class="botao" title="Copiar um link que abre este exercício">Copiar link</button>
+    <button id="btn-latex" class="botao" title="Exportar as operações feitas em LaTeX">LaTeX</button>
+    <span class="grupo-botoes" role="group" aria-label="Tamanho do texto">
+      <button id="btn-menor" class="botao icone" title="Diminuir o texto (Ctrl −)" aria-label="Diminuir o texto">A−</button>
+      <button id="btn-maior" class="botao icone" title="Aumentar o texto (Ctrl +)" aria-label="Aumentar o texto">A+</button>
+    </span>
+    <button id="btn-tema" class="botao icone" title="Tema claro / escuro" aria-label="Trocar o tema">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="corpo">
+  <aside class="lista" aria-label="Exercícios">
+    <div id="lista-exercicios"></div>
+  </aside>
+
+  <main class="area">
+    <section class="meta" aria-live="polite">
+      <div class="meta-texto">
+        <div class="meta-titulo" id="meta-titulo"></div>
+        <div class="meta-pedido" id="meta-pedido"></div>
+      </div>
+      <div class="meta-lado">
+        <div class="alternar" role="group" aria-label="Forma de exibir">
+          <button id="ver-sistema" class="alt-btn">Sistema</button>
+          <button id="ver-matriz" class="alt-btn">Matriz</button>
+        </div>
+        <div class="contador" id="contador"></div>
+      </div>
+    </section>
+
+    <section class="historico" id="historico" aria-label="Passos"></section>
+
+    <section class="entrada">
+      <div class="linha-botoes" id="botoes-linhas" aria-label="Inserir linha"></div>
+      <form id="form-op" class="form-op" autocomplete="off">
+        <input id="op" type="text" spellcheck="false" placeholder="Ex.: L2 <- L2 - 3L1   (várias no mesmo passo: separe com ;)" aria-label="Operação">
+        <button type="submit" class="botao primario">Aplicar</button>
+        <button type="button" id="btn-desfazer" class="botao" title="Desfazer (Ctrl Z)">Desfazer</button>
+        <button type="button" id="btn-refazer" class="botao" title="Refazer (Ctrl Y)">Refazer</button>
+        <button type="button" id="btn-recomecar" class="botao" title="Voltar ao sistema original">Recomeçar</button>
+      </form>
+      <div id="erro" class="erro" role="alert" hidden></div>
+      <details class="ajuda">
+        <summary>Como escrever as operações</summary>
+        <div class="ajuda-corpo">
+          <p>Só valem as três operações elementares:</p>
+          <ol>
+            <li><b>Multiplicar uma linha por um número k ≠ 0:</b> <code>L2 &lt;- 1/2 L2</code>, <code>L2 &lt;- L2/3</code>, <code>L2 &lt;- -L2</code></li>
+            <li><b>Somar a uma linha um múltiplo de outra:</b> <code>L2 &lt;- L2 - 3L1</code>, <code>L3 &lt;- L3 + 2/3 L1</code></li>
+            <li><b>Trocar duas linhas de lugar:</b> <code>L1 &lt;-&gt; L2</code> ou <code>L1 ↔ L2</code></li>
+          </ol>
+          <p>A seta pode ser <code>&lt;-</code>, <code>←</code> ou <code>=</code>. Números podem ser inteiros, frações (<code>5/3</code>) ou decimais (<code>0,5</code>).
+            Para fazer várias operações no mesmo passo, separe com <code>;</code>, por exemplo <code>L2 &lt;- L2 - 3L1; L3 &lt;- L3 - L1</code>
+            (cada uma só pode usar linhas que ainda não mudaram nesse passo).</p>
+          <p>Clique nos botões <b>L1, L2…</b> para inserir o nome da linha. Clique num passo antigo para voltar até ele.</p>
+          <p>Em <b>Meus sistemas</b> ficam até 10 sistemas abertos ao mesmo tempo, cada um com as suas operações.
+            Eles continuam lá quando a página é fechada e aberta de novo (só neste navegador). Para levar para outro
+            computador ou entregar, use <b>Salvar</b>; para continuar de um arquivo, <b>Abrir</b>.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg-novo" class="dialogo">
+  <form method="dialog" id="form-novo">
+    <h2>Novo sistema</h2>
+    <label class="rotulo" for="novo-titulo">Título (opcional)</label>
+    <input id="novo-titulo" type="text" placeholder="Ex.: Lista 1, exercício 3">
+    <label class="rotulo" for="novo-texto">Uma equação por linha</label>
+    <textarea id="novo-texto" rows="5" spellcheck="false" placeholder="x1 + 3x2 = 6&#10;3x1 + x2 = 6&#10;&#10;ou só os números:  1 3 | 6"></textarea>
+    <div id="novo-previa" class="previa"></div>
+    <div class="rotulo">Forma canônica em relação a:</div>
+    <div id="novo-base" class="base-opcoes"></div>
+    <div id="novo-erro" class="erro" hidden></div>
+    <div class="dlg-botoes">
+      <button type="button" class="botao" id="novo-cancelar">Cancelar</button>
+      <button type="submit" class="botao primario" id="novo-ok">Começar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-latex" class="dialogo largo">
+  <h2>LaTeX</h2>
+  <p class="nota">Usa os ambientes das aulas (<code>sist</code> e <code>\op</code>); as definições estão no começo, em comentário.</p>
+  <textarea id="latex-texto" rows="16" readonly spellcheck="false"></textarea>
+  <div class="dlg-botoes">
+    <button type="button" class="botao" id="latex-fechar">Fechar</button>
+    <button type="button" class="botao primario" id="latex-copiar">Copiar</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-salvar" class="dialogo">
+  <form id="form-salvar">
+    <h2>Salvar em arquivo</h2>
+    <div class="opcoes">
+      <label><input type="radio" name="salvar-qual" id="salvar-este" value="este" checked>
+        Só este sistema: <span id="salvar-este-nome"></span></label>
+      <label><input type="radio" name="salvar-qual" id="salvar-todos" value="todos">
+        <span id="salvar-todos-rotulo">Todos os meus sistemas</span></label>
+    </div>
+    <label class="marca-caixa"><input type="checkbox" id="salvar-passos" checked> Incluir as operações já feitas</label>
+    <p class="nota">Sem as operações, o arquivo serve como lista de exercícios para outra pessoa resolver.</p>
+    <label class="rotulo" for="salvar-arquivo">Nome do arquivo</label>
+    <input id="salvar-arquivo" type="text" spellcheck="false">
+    <div class="dlg-botoes">
+      <button type="button" class="botao" id="salvar-cancelar">Cancelar</button>
+      <button type="submit" class="botao primario">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-msg" class="dialogo">
+  <h2 id="msg-titulo"></h2>
+  <ul id="msg-lista" class="msg-lista"></ul>
+  <div class="dlg-botoes">
+    <button type="button" class="botao primario" id="msg-fechar">OK</button>
+  </div>
+</dialog>
+
+<input id="arq-abrir" type="file" accept=".json,application/json" multiple hidden>
+
+<div id="avisos" class="avisos" aria-live="polite"></div>
+
+<script src="js/fracao.js"></script>
+<script src="js/pivo.js"></script>
+<script src="js/arquivo.js"></script>
+<script src="js/exercicios.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
