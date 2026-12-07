@@ -1,0 +1,5 @@
+# Arquivos de contexto internos (notas das conversões Beamer → HTML).
+# Contêm LaTeX com "{{" que o Liquid do Jekyll tenta interpretar e quebra o build do GitHub Pages.
+exclude:
+  - "**/contexto.md"
+  - "**/CONTEXTO.md"
